@@ -1,0 +1,1146 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en" class="scroll-smooth"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Fractional Career Dashboard &amp; Toolkit&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Chosen Palette: Calm Harmony --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Application Structure Plan: The SPA is now structured around the "5 Gateways" of the Fractional Masters Course, with primary navigation directly corresponding to each class (Class 1-5). This design reinforces the learning progression, allowing students to interactively apply concepts from each class in its dedicated section. The tool begins with a Hero, followed by individual sections for each Class. Each Class section contains interactive elements directly derived from its curriculum: Class 1 (Intelligence) includes defining inner nerd and understanding distinctions; Class 2 (Confidence) focuses on overcoming blockers and owning wisdom; Class 3 (Plan) covers financial modeling, value prop, and service definition, including new 'Lifestyle Priorities'; Class 4 (Systems) has time-boxing and daily ops, marketing, and follow-up; and Class 5 (Clients) is heavily enhanced to be the 'Launchpad', featuring 'You Are the Offer' builder, 'Real Sales Path' reflection, 'Ignition' prompts, 'Support Team' input, network/sales pipeline trackers, 'Launch Checklist', 'Client Onboarding Checklist', 'Common Objection Handler', and 'Case Study Builder'. This sequential, interactive structure was chosen to make the learning active, allow direct application of course material, and create a single, comprehensive "working dashboard" that culminates in client acquisition and business growth. --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Visualization &amp; Content Choices: The application uses a variety of interactive elements to make learning actionable: Financial Goal Modeler (Chart.js donut for income, sliders for input - Goal: Plan/Inform); Confidence Blockers Checklist (HTML checkboxes with dynamic styling - Goal: Reflect/Overcome); Inner Nerd/Role Selector (HTML buttons with selection state - Goal: Define Niche); Problem-to-Value Service Grid (HTML table with add/delete rows - Goal: Define Services); Referability Story Builder (HTML textareas - Goal: Articulate Value); Daily Ops Power Hour Checklist (HTML checkboxes with dynamic styling - Goal: Plan/Execute daily tasks, now with editable textareas); Key Distinctions Toggles (HTML buttons expanding text - Goal: Inform/Differentiate); Laws of Stratospheric Success Toggles (HTML buttons expanding text - Goal: Reflect/Apply). Networking Relationship Tracker and Sales Pipeline Tracker (HTML tables with add/delete rows - Goal: Manage Relationships/Sales). New 'Launch Checklist' (HTML checkboxes with dynamic styling, now with textareas for notes - Goal: Action/Launch); 'Client Onboarding Checklist' (HTML checkboxes with dynamic styling - Goal: Service/Manage); 'Common Objection Handler' (HTML textareas with prompt - Goal: Attract/Prepare); 'Case Study Builder' (HTML textareas with prompt - Goal: Attract/Sustain). 'You Are The Offer' (textarea - Goal: Articulate Value); 'Real Sales Path' (textarea - Goal: Reflect/Action); 'Ignition' Prompts (textareas - Goal: Reflect/Action); 'Support Team' (textarea - Goal: Plan/Track). These choices prioritize direct user engagement, data input, and dynamic feedback, transforming static course content into a practical, iterative planning tool. --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #F3F4F6; /* gray-100 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Custom styles for a polished look */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.gateway-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.2s, box-shadow 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.gateway-card:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-5px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-button.active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #10B981; /* emerald-500 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #059669; /* emerald-600 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #D1FAE5; /* emerald-100 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.time-block.selected {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #F59E0B; /* amber-500 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.chart-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 300px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 400px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.funnel-step {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.blocker-item.resolved label {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-decoration: line-through;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #6B7280; /* gray-500 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.role-button.selected {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #059669; /* emerald-600 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #059669;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.daily-ops-item.completed label {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-decoration: line-through;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #6B7280; /* gray-500 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.law-toggle-button.active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #D1FAE5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #059669;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #059669;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.launch-checklist-item.completed label,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.onboarding-checklist-item.completed label {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-decoration: line-through;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #6B7280;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="text-gray-700"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Header &amp; Navigation --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center py-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-8 h-8 bg-emerald-600 text-white flex items-center justify-center rounded-lg font-bold text-lg"&gt;V&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-xl font-bold text-gray-800"&gt;Fractional Dashboard&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;nav class="hidden md:flex space-x-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#class1" class="text-gray-500 hover:text-emerald-600"&gt;Class 1: Intelligence&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#class2" class="text-gray-500 hover:text-emerald-600"&gt;Class 2: Confidence&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#class3" class="text-gray-500 hover:text-emerald-600"&gt;Class 3: Plan&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#class4" class="text-gray-500 hover:text-emerald-600"&gt;Class 4: Systems&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#class5" class="text-gray-500 hover:text-emerald-600"&gt;Class 5: Clients&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Hero Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section class="text-center mb-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4"&gt;Your Journey: From Grinder to Guide&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="max-w-3xl mx-auto text-lg text-gray-600"&gt;This interactive toolkit translates the Voyageur University course into an actionable plan. Use these tools to build the foundation of your fractional business, moving from a corporate mindset to one of strategic, independent leadership.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Class 1: Fractional Intelligence --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="class1" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg mb-20 border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl font-bold text-center text-gray-900 mb-2"&gt;Class 1: Raising Your Fractional Intelligence&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-center text-gray-600 mb-8"&gt;Understand what fractional work truly is, differentiate it from other roles, and pinpoint your core specialization to position yourself effectively in the market.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid lg:grid-cols-2 gap-8 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center"&gt;Meet Your Inner Nerd: Pick Your Discipline&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-500 mb-6"&gt;Focus is power. Choose the core fractional role where your expertise and passion intersect. Generalists get overlooked; nerds get hired!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex flex-wrap justify-center gap-3" id="roleSelector"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition"&gt;CMO&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition"&gt;COO&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition"&gt;CFO&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition"&gt;CTO&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition"&gt;CSO&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition"&gt;CHRO&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition"&gt;Product&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition"&gt;Legal&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition"&gt;Data&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center"&gt;Key Distinctions of Fractional Work&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-500 mb-6"&gt;Fractional is strategic, ongoing leadership. Click to understand how it differs from other work models.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer distinction-item" data-distinction="fractional"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-semibold text-gray-900"&gt;Fractional&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-600"&gt;Continuous leadership role, part-time, retainer-style contract.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="hidden text-sm text-gray-500 mt-2 distinction-details"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>You fill a permanent leadership seat, focusing on strategic guidance and sustained impact, often for multiple clients.</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer distinction-item" data-distinction="consulting"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-semibold text-gray-900"&gt;Consulting&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-600"&gt;Project-based work with a defined beginning, middle, and end.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="hidden text-sm text-gray-500 mt-2 distinction-details"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>You work on specific projects (e.g., launching a product), after which your engagement concludes.</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer distinction-item" data-distinction="freelance"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-semibold text-gray-900"&gt;Freelance&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-600"&gt;Selling skills on a contract basis, often for specific deliverables.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="hidden text-sm text-gray-500 mt-2 distinction-details"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>You provide a specific skill or output (e.g., graphic design, bookkeeping cleanup) without a continuous leadership role.</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="max-w-2xl mx-auto mt-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-2xl font-semibold text-center text-gray-800 mb-4"&gt;Reflect: Why Fractional?&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-center text-gray-500 mb-6"&gt;What excites you most about working for businesses that aren't part of the Fortune 2000? What values or experiences align with the needs of small-to-midsize businesses?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;textarea rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Journal your thoughts here..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Class 2: Increasing Your Fractional Confidence --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="class2" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg mb-20 border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl font-bold text-center text-gray-900 mb-2"&gt;Class 2: Increasing Your Fractional Confidence&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-center text-gray-600 mb-8"&gt;Build the belief system that makes your fractional career real. Dismantle internal barriers and lead with confident action.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid lg:grid-cols-2 gap-8 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center"&gt;Overcome Confidence Blockers&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-500 mb-6"&gt;Identify the fears and self-talk that hold you back. Check them off as you address them, building belief through action. These aren't character flaws; they're protective instincts that can keep you small.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="fearOfSelling"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="fearOfSelling" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="fearOfSelling" class="text-lg text-gray-700 flex-1"&gt;Fear of selling&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="discomfortNetworking"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="discomfortNetworking" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="discomfortNetworking" class="text-lg text-gray-700 flex-1"&gt;Discomfort with networking&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="notEntrepreneur"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="notEntrepreneur" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="notEntrepreneur" class="text-lg text-gray-700 flex-1"&gt;Not identifying as an entrepreneur&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="financialInstability"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="financialInstability" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="financialInstability" class="text-lg text-gray-700 flex-1"&gt;Fear of financial instability&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="fearOfFailing"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="fearOfFailing" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="fearOfFailing" class="text-lg text-gray-700 flex-1"&gt;Fear of failing in a new role&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="hubris"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="hubris" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="hubris" class="text-lg text-gray-700 flex-1"&gt;Hubris&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="perfectionism"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="perfectionism" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="perfectionism" class="text-lg text-gray-700 flex-1"&gt;Perfectionism&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="cynicism"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="cynicism" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="cynicism" class="text-lg text-gray-700 flex-1"&gt;Cynicism&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="burnedOut"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="burnedOut" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="burnedOut" class="text-lg text-gray-700 flex-1"&gt;I am burned out&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center"&gt;Your "Walking MBA": Own Your Wisdom&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-500 mb-6"&gt;Your career has already prepared you. Reflect on experiences that taught you leadership, adaptability, or emotional intelligence. This isn't just your resume; it's your hard-earned pattern recognition and strategic instincts. What unique insights do you bring to the table that others might not?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;textarea rows="6" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Example: Leading a complex cross-functional project during a crisis taught me calm under pressure and fostered extreme adaptability. This proves I can navigate uncertainty for clients."&gt;&lt;/textarea&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-4 mt-8 text-center"&gt;The 5 Laws of Stratospheric Success&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-500 mb-6"&gt;Giving isn't soft; it's strategic. Click each law to understand how generosity builds visibility, trust, and confidence. Consider how you apply them.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer law-toggle-button" data-law="value"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-semibold text-gray-900"&gt;1. The Law of Value&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="hidden text-sm text-gray-600 mt-2 law-details"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Your true worth is determined by how much more you give in value than you take in payment. **Application:** Surprise and over-deliver for clients and connections.</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-3 rounded-lg border sanded-lg border-gray-200 cursor-pointer law-toggle-button" data-law="compensation"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-semibold text-gray-900"&gt;2. The Law of Compensation&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="hidden text-sm text-gray-600 mt-2 law-details"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Your income is tied to how many people you serve and how well you serve them. **Application:** Scale your impact; serve well and serve wide.</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer law-toggle-button" data-law="influence"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-semibold text-gray-900"&gt;3. The Law of Influence&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="hidden text-sm text-gray-600 mt-2 law-details"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Your influence grows as you put others' interests first. **Application:** Stop pitching; start serving. Make them the hero.</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer law-toggle-button" data-law="authenticity"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-semibold text-gray-900"&gt;4. The Law of Authenticity&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="hidden text-sm text-gray-600 mt-2 law-details"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>The most valuable gift you have to offer is yourself. **Application:** Don't dial yourself down. Your unique tone and energy are your magic.</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer law-toggle-button" data-law="receptivity"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-semibold text-gray-900"&gt;5. The Law of Receptivity&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="hidden text-sm text-gray-600 mt-2 law-details"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>The key to effective giving is staying open to receiving. **Application:** Let help in. Accept compliments and referrals. It's part of the flow.</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Class 3: Author Your Fractional Business Plan --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="class3" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg mb-20 border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl font-bold text-center text-gray-900 mb-2"&gt;Class 3: Author Your Fractional Business Plan&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-center text-gray-600 mb-8"&gt;Build the full anatomy of your fractional business. This 7-part framework is your lean, working model for growth.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid lg:grid-cols-2 gap-8 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center"&gt;Your Goals: Year 1 &amp; 2 Targets&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-500 mb-6"&gt;Set clear, measurable goals for your business. This shapes your calendar, pipeline, and daily focus.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-4 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;Year 1 Goals:&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" placeholder="Revenue: $X, Client Load: Y, Time Committed: Z hrs/week" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" placeholder="Network Goal, Marketing Goal, Lifestyle Priorities" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;Year 2 Goals:&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" placeholder="Revenue: $X, Client Load: Y, Time Committed: Z hrs/week" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" placeholder="Network Goal, Marketing Goal, Lifestyle Priorities" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;My Lifestyle Priorities (Time, Rhythm, Purpose, Autonomy):&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-500 mb-2"&gt;How will your business align with the life you want to live? Define your non-financial goals here.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Example: 20 hours/week, flexible schedule for family, work that fulfills my purpose, complete autonomy in client selection."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center"&gt;Financial Goal Modeler&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-500 mt-1 mb-6"&gt;Adjust the sliders to model your annual revenue. The course model suggests 2-3 retainer clients form your base.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label for="retainerClients" class="block text-sm font-medium text-gray-700"&gt;Number of Retainer Clients: &lt;span id="retainerClientsValue" class="font-bold text-emerald-600"&gt;3&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input id="retainerClients" type="range" min="1" max="10" value="3" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label for="retainerRate" class="block text-sm font-medium text-gray-700"&gt;Monthly Rate per Client: &lt;span id="retainerRateValue" class="font-bold text-emerald-600"&gt;$8,000&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input id="retainerRate" type="range" min="2000" max="15000" step="500" value="8000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label for="projectRevenue" class="block text-sm font-medium text-gray-700"&gt;Annual Project Revenue: &lt;span id="projectRevenueValue" class="font-bold text-emerald-600"&gt;$12,000&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input id="projectRevenue" type="range" min="0" max="100000" step="1000" value="12000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="chart-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;canvas id="revenueChart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="mt-4 text-gray-600"&gt;Total Estimated Annual Revenue:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p id="totalRevenue" class="text-4xl font-bold text-emerald-600"&gt;$300,000&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center"&gt;Define Your Value Proposition&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-500 mb-8"&gt;Clarity attracts. Define your core beliefs, the problems you solve, and your unique expertise to attract the right clients. Remember: clients aren't buying your resume; they're buying your point of view and the transformation you bring.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-6 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;Your "Why" - What lights you up? (Your "I believe..." statement)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-500 mb-2"&gt;Why this path? Why now? This is the core belief that drives you and will attract like-minded clients. Example: "I believe business clarity changes everything. When systems align and support the business, everything just flows."&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Start with: 'I believe...'"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;Your "What" - What pain do you solve? What transformation do you bring?&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-500 mb-2"&gt;List 3-5 specific business pains you alleviate and the positive outcomes you deliver. Clients buy relief, not just tasks. Example: "I turn bottlenecks into breathing room."&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="List specific pains and their corresponding transformations (e.g., Operations chaos -&gt; brings rhythm and structure)."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;Your "How" - What personal principles guide the way you work and lead?&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-500 mb-2"&gt;Think about your unique leadership style, core values, or guiding mantras that define your approach. Example: "Lead with empathy, simplify complexity, create sustainable rhythm."&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder=""&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center"&gt;Your Services: Problem-to-Value Grid&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-500 mb-6"&gt;Define your offers by the specific client problems you solve and the tangible value you deliver. People buy relief, not just roles. Add your core services below (e.g., 1-3 retainer offers, 2-3 project offers).&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="overflow-x-auto mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;table class="w-full text-left text-sm text-gray-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;thead class="text-xs text-gray-700 uppercase bg-gray-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="py-3 px-6"&gt;Problem You Solve&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="py-3 px-6"&gt;Value You Bring&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="py-3 px-6"&gt;&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tbody id="serviceTableBody"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;!-- Service items will be inserted here by JS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex flex-col sm:flex-row gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="serviceProblem" placeholder="Client Problem (e.g., Operations chaos)" class="flex-1 p-2 border border-gray-300 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="serviceValue" placeholder="Value You Deliver (e.g., Brings rhythm and structure)" class="flex-1 p-2 border border-gray-300 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="addServiceBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200"&gt;Add Service&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-4 mt-8 text-center"&gt;Identify Your Target Client&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-500 mb-6"&gt;Fractional work isn't about chasing demographics; it's about spotting signals of pain. Identify the common struggles your ideal client faces. When they're ready for help, what do they say?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;textarea rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Example: 'Everything is stuck in my head.' 'I'm drowning in decisions.' 'We need strategic oversight without the full-time cost.'"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Class 4: Building Your Fractional Business Systems --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="class4" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg mb-20 border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl font-bold text-center text-gray-900 mb-2"&gt;Class 4: Building Your Fractional Business Systems&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-center text-gray-600 mb-8"&gt;Success requires rhythm. Build repeatable systems for time management, marketing, sales, and daily operations that create consistency and provide structure you can rely on.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid lg:grid-cols-2 gap-8 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Time-Boxing System --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center"&gt;Your Ideal Week: Time-Boxing&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-500 mb-6"&gt;Protect your most valuable asset: your time. Click blocks to designate "Power Hours" for deep client work and "Renewal Blocks" to recharge. This is based on Ultradian Rhythms for peak performance.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="timeBoxGrid" class="grid grid-cols-5 gap-1 text-xs text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-bold p-2 bg-gray-100 rounded-tl-lg"&gt;Mon&lt;/div&gt;&lt;div class="font-bold p-2 bg-gray-100"&gt;Tue&lt;/div&gt;&lt;div class="font-bold p-2 bg-gray-100"&gt;Wed&lt;/div&gt;&lt;div class="font-bold p-2 bg-gray-100"&gt;Thu&lt;/div&gt;&lt;div class="font-bold p-2 bg-gray-100"&gt;Fri&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Grid generated by JS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="flex justify-center space-x-4 mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center"&gt;&lt;div class="w-4 h-4 bg-amber-500 rounded mr-2"&gt;&lt;/div&gt;&lt;span&gt;Selected Block&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Daily Ops Power Hour --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center"&gt;Your Daily Ops Power Hour&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-500 mb-6"&gt;Dedicate one focused hour each day to run your business, not just react to it. This builds consistency and momentum. It's the hour where you run the machine.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="dailyOpsVisibility" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea id="dailyOpsVisibilityText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Visibility: Post, comment, or queue up a LinkedIn thought"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="dailyOpsPipeline" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea id="dailyOpsPipelineText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Pipeline: Check your follow-up wall, act where needed"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="dailyOpsService" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea id="dailyOpsServiceText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Service: Review client project/tasks, prep for power hour"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="dailyOpsAdmin" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea id="dailyOpsAdminText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Admin: Send invoices, check finances"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="dailyOpsReset" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea id="dailyOpsResetText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Reset: Plan tomorrow, review time blocks"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lg:col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center"&gt;Marketing &amp; Follow-Up Rhythm&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-500 mb-6"&gt;Visibility and trust are built through consistent, valuable interactions. This isn't about ads; it's about relationships. Show up. Stay useful. Be trusted. Customize your rhythm below.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="overflow-x-auto mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;table class="w-full text-left text-sm text-gray-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;thead class="text-xs text-gray-700 uppercase bg-gray-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="py-3 px-6"&gt;Channel&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="py-3 px-6"&gt;Frequency&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="py-3 px-6"&gt;Purpose&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="py-3 px-6"&gt;&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tbody id="marketingTableBody"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr class="bg-white border-b hover:bg-gray-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;td class="py-4 px-6 font-medium text-gray-900 whitespace-nowrap"&gt;LinkedIn&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;td class="py-4 px-6"&gt;2x/week&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;td class="py-4 px-6"&gt;Visibility &amp; Thought Leadership&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;td class="py-4 px-6 text-right"&gt;&lt;button data-index="0" class="delete-marketing-btn font-medium text-red-600 hover:underline"&gt;Delete&lt;/button&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr class="bg-white border-b hover:bg-gray-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;td class="py-4 px-6 font-medium text-gray-900 whitespace-nowrap"&gt;1:1 Coffee/Zoom&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;td class="py-4 px-6"&gt;3x/week&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;td class="py-4 px-6"&gt;Relationships &amp; Referrals&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;td class="py-4 px-6 text-right"&gt;&lt;button data-index="1" class="delete-marketing-btn font-medium text-red-600 hover:underline"&gt;Delete&lt;/button&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr class="bg-white border-b hover:bg-gray-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;td class="py-4 px-6 font-medium text-gray-900 whitespace-nowrap"&gt;Email Newsletter&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;td class="py-4 px-6"&gt;1x/month&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;td class="py-4 px-6"&gt;Stay in Conversation&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;td class="py-4 px-6 text-right"&gt;&lt;button data-index="2" class="delete-marketing-btn font-medium text-red-600 hover:underline"&gt;Delete&lt;/button&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex flex-col sm:flex-row gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="marketingChannel" placeholder="Channel (e.g., In-Person Events)" class="flex-1 p-2 border border-gray-300 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="marketingFrequency" placeholder="Frequency (e.g., 1x/month)" class="flex-1 p-2 border border-gray-300 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="marketingPurpose" placeholder="Purpose (e.g., Expand Network)" class="flex-1 p-2 border border-gray-300 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="addMarketingBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200"&gt;Add Channel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-4 mt-8 text-center"&gt;The Follow-Up Cadence&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-500 mb-6"&gt;Follow-up is not a task; it's a trust-building rhythm. Stay meaningful, not just top-of-mind.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;ol class="relative border-l border-gray-200 ml-4"&gt; <span class="Apple-converted-space">                 </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li class="mb-6 ml-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="absolute w-3 h-3 bg-gray-200 rounded-full mt-1.5 -left-1.5 border border-white"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h5 class="text-base font-semibold text-gray-900"&gt;Day 1: Connect&lt;/h5&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-500"&gt;Initial meeting or introduction.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li class="mb-6 ml-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="absolute w-3 h-3 bg-gray-200 rounded-full mt-1.5 -left-1.5 border border-white"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h5 class="text-base font-semibold text-gray-900"&gt;Within 24 Hours: Thank You&lt;/h5&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-500"&gt;Acknowledge the moment and express gratitude.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;li class="mb-6 ml-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="absolute w-3 h-3 bg-gray-200 rounded-full mt-1.5 -left-1.5 border border-white"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h5 class="text-base font-semibold text-gray-900"&gt;1 Week Later: Share Value&lt;/h5&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-500"&gt;Send a relevant article, idea, or connection.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;li class="ml-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="absolute w-3 h-3 bg-gray-200 rounded-full mt-1.5 -left-1.5 border border-white"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h5 class="text-base font-semibold text-gray-900"&gt;12x Per Year: Stay Meaningful&lt;/h5&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-500"&gt;Monthly newsletter or personal check-in.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ol&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Class 5: Get Your First, Second, and Third Client --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="class5" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg mb-20 border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl font-bold text-center text-gray-900 mb-2"&gt;Class 5: Your Launchpad to Clients&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="max-w-3xl mx-auto text-lg text-gray-600 mb-12"&gt;This is where all your preparation culminates. Activate your systems, leverage your network, and master your sales flow to secure your first, second, and third clients and truly launch your fractional business.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid lg:grid-cols-2 gap-12 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;!-- "You Are the Offer" Builder --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lg:col-span-2 bg-gray-50 p-8 rounded-2xl border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-center text-gray-900 mb-6"&gt;You Are The Offer: Craft Your Core Message&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-600 mb-8"&gt;You don't need a pitch deck; you need a sentence of truth. Your clients hire you for the outcomes you provide and how you make them feel. Refine your concise value statement.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2" for="youAreTheOfferStatement"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>I help [type of client] solve [painful problem] so they can [critical result].</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;textarea id="youAreTheOfferStatement" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Example: I help growth-stage tech founders solve operational chaos so they can scale their business without burning out."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- The Real Sales Path Reflection --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lg:col-span-2 bg-gray-50 p-8 rounded-2xl border border-gray-200 mt-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-center text-gray-900 mb-6"&gt;The Real Sales Path: Visibility, Generosity, Clarity&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-600 mb-8"&gt;The client journey begins with your visibility, generosity, and clarity. It's about getting "tapped."&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;Who already knows you deliver value (even if they've never paid you for it)?&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="List names or types of people/organizations..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;Name someone you'll reconnect with this week (no pitch, just presence):&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Person's Name"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Ignition: Your Entrepreneurial Energy --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lg:col-span-2 bg-gray-50 p-8 rounded-2xl border border-gray-200 mt-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-6"&gt;Ignition: Your Entrepreneurial Energy&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-600 mb-8"&gt;Being Fractional is a posture: you are the guide, the presence, the clarity-bringer. How will you embody this energy?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;What's one quick win you can deliver in your first week with a client?&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;What boundary will you protect to keep your energy strong?&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;What's one way you'll communicate that says: "I'm not your vendor - I'm your partner."?&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Your Support Team / Hive Coordinator --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lg:col-span-2 bg-gray-50 p-8 rounded-2xl border border-gray-200 mt-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-6"&gt;Your Support Team: We Rise Together&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-600 mb-8"&gt;You are not a solo act. Nurture your support network. Don't disappear into doubt; keep showing up and checking in.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2" for="hiveCoordinator"&gt;Who is your designated "Hive Coordinator" (accountability partner)?&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="hiveCoordinator" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Name of your Hive Coordinator"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2" for="checkInCadence"&gt;What's your planned check-in cadence with your support network?&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select id="checkInCadence" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value=""&gt;Select Cadence&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="weekly"&gt;Weekly&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="bi-weekly"&gt;Bi-weekly&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="monthly"&gt;Monthly&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- 10:100:1000 Model --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-6"&gt;The 10:100:1000 Model&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="text-gray-600 mb-4"&gt;This visual helps reinforce the strategic funnel for attracting clients, from broad awareness to converting "meaty conversations" into new clients.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-emerald-600 text-white p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-lg"&gt;1,000 in Your Orbit&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm opacity-90"&gt;Content marketing (LinkedIn, etc.) builds broad awareness.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-emerald-500 text-white p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-lg"&gt;100 1:1 Introductions&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm opacity-90"&gt;Targeted networking leads to direct connections.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-amber-500 text-white p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-lg"&gt;10 "Meaty" Conversations&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm opacity-90"&gt;Where real business problems are discussed.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div class="bg-emerald-800 text-white p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-lg"&gt;→ 1 New Client&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm opacity-90"&gt;The result of a systematic, relational approach.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;!-- 3-Step Proposal System --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-semibold text-gray-800 mb-6"&gt;The 3-Step Proposal System&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-gray-600 mb-4"&gt;This system ensures alignment and trust. Proposals confirm, they don't pitch.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="text-left space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center justify-center h-10 w-10 rounded-full bg-emerald-100 text-emerald-600 mb-3 font-bold text-lg"&gt;1&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="text-xl font-semibold text-gray-900"&gt;Listen: The Discovery Call&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-600"&gt;Lead with curiosity, not your offer. Your goal is to deeply understand their pain points, goals, and internal blockers.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center justify-center h-10 w-10 rounded-full bg-emerald-100 text-emerald-600 mb-3 font-bold text-lg"&gt;2&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="text-xl font-semibold text-gray-900"&gt;Echo: The Alignment Email&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-600"&gt;Within 24-48 hours, send a simple email echoing what you heard. This builds immense trust and confirms alignment before you write a single proposal line.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="flex items-center justify-center h-10 w-10 rounded-full bg-emerald-100 text-emerald-600 mb-3 font-bold text-lg"&gt;3&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="text-xl font-semibold text-gray-900"&gt;Submit: The Confirmation&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-600"&gt;Deliver a clean, human-language proposal that confirms the value you'll provide. It's not a pitch; it's the natural next step.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Your Launch Checklist --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mt-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-center text-gray-900 mb-6"&gt;Your Launch Checklist: Ready to Get Clients?&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-600 mb-8"&gt;Before you actively pursue clients, ensure these foundational elements are in place. This checklist synthesizes key actions from all classes to prepare you for a successful launch. Check items off and add notes as you go.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="flex items-center text-lg text-gray-700 mb-2" for="launchGoalsSet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" id="launchGoalsSet" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>My Year 1 &amp; 2 Goals are clear and measurable (Class 3)</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my goals: e.g., 'Financial targets set. Need to define network goals.'"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="flex items-center text-lg text-gray-700 mb-2" for="launchValueDefined"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" id="launchValueDefined" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>My Value Proposition (Why, What, How) is clearly articulated (Class 3)</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my value prop: e.g., 'Refined my 'I believe' statement. Focus on Founder in the Weeds pain.'"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="flex items-center text-lg text-gray-700 mb-2" for="launchNicheSelected"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" id="launchNicheSelected" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>My "Inner Nerd" (core discipline) is selected and understood (Class 1)</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my niche: e.g., 'Confirmed Fractional COO. Target growing tech startups.'"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="flex items-center text-lg text-gray-700 mb-2" for="launchReferabilityStory"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" id="launchReferabilityStory" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>My Referability Story is drafted and concise (Class 3)</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my referability story: e.g., 'Practiced it with my accountability partner. Feels natural.'"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="flex items-center text-lg text-gray-700 mb-2" for="launchConfidenceBlockers"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" id="launchConfidenceBlockers" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>I have identified and begun addressing my confidence blockers (Class 2)</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on blockers: e.g., 'Working on 'fear of selling' by practicing discovery calls.'"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="flex items-center text-lg text-gray-700 mb-2" for="launchWalkingMBA"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" id="launchWalkingMBA" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>I own my "Walking MBA" and unique wisdom (Class 2)</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on Walking MBA: e.g., 'Documented 3 key experiences that demonstrate strategic impact.'"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="flex items-center text-lg text-gray-700 mb-2" for="launchTimeBoxing"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" id="launchTimeBoxing" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>My Ideal Week / Time-Boxing strategy is planned (Class 4)</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on time-boxing: e.g., 'Blocked out 2 power hours daily for client work and 1 for biz dev.'"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="flex items-center text-lg text-gray-700 mb-2" for="launchDailyOps"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" id="launchDailyOps" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>I have a plan for my Daily Ops Power Hour (Class 4)</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on Daily Ops: e.g., 'Morning routine includes LinkedIn thought + pipeline check.'"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="flex items-center text-lg text-gray-700 mb-2" for="launchMarketingRhythm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" id="launchMarketingRhythm" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>My Marketing Flywheel rhythm is established (Class 4)</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on marketing: e.g., 'Planning 2 LinkedIn posts/week and 3 coffee chats.'"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="flex items-center text-lg text-gray-700 mb-2" for="launchFollowUpCadence"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" id="launchFollowUpCadence" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>My Follow-Up Cadence is understood (Class 4)</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on follow-up: e.g., 'Automated thank-you after meetings. Monthly value email for network.'"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Client Onboarding Checklist --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mt-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-center text-gray-900 mb-6"&gt;Client Onboarding Checklist: Setting Up for Success&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-600 mb-8"&gt;A smooth onboarding process ensures a positive client experience from day one, fostering trust and long-term relationships. Check items off as you onboard each new client.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="onboarding-checklist-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="onboardingContractSigned" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="onboardingContractSigned" class="text-lg text-gray-700 flex-1"&gt;Master Services Agreement (MSA) / Statement of Work (SOW) signed&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="onboarding-checklist-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="onboardingKickoffScheduled" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="onboardingKickoffScheduled" class="text-lg text-gray-700 flex-1"&gt;Kick-off meeting scheduled with key stakeholders&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="onboarding-checklist-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="onboardingAccessGranted" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="onboardingAccessGranted" class="text-lg text-gray-700 flex-1"&gt;Necessary system access (CRM, analytics, comms) granted&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="onboarding-checklist-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="onboardingCommunicationCadence" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="onboardingCommunicationCadence" class="text-lg text-gray-700 flex-1"&gt;Clear communication cadence and preferred channels established&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="onboarding-checklist-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="onboardingInitialGoals" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="onboardingInitialGoals" class="text-lg text-gray-700 flex-1"&gt;Initial 30/60/90-day goals and success metrics defined&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="onboarding-checklist-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="checkbox" id="onboardingIntroTeam" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="onboardingIntroTeam" class="text-lg text-gray-700 flex-1"&gt;Introduced to relevant team members and key contacts&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Common Objection Handler --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mt-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-center text-gray-900 mb-6"&gt;Common Objection Handler: Prepare for Sales Conversations&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-600 mb-8"&gt;Anticipate common concerns from prospects and prepare confident, value-driven responses. This builds trust and removes friction.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;Objection: "You're too expensive."&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="My Response: Focus on ROI, expertise on Day 1, and the cost savings vs. a full-time hire (revisit Class 1 financials)."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;Objection: "We just need someone full-time."&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="My Response: Highlight the speed of expertise, agility, and flexibility of fractional vs. the long ramp-up and overhead of full-time (revisit Class 1 distinctions)."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;Objection: "We're not ready for this type of role yet."&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="My Response: Reframe as a strategic partnership now to prevent future pain. Suggest a smaller project or assessment to prove value first (revisit Class 3 services)."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;Add Your Own Common Objection:&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Objection: "&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;My Prepared Response:&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Response: "&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- My Case Study / Testimonial Builder --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mt-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-center text-gray-900 mb-6"&gt;My Case Study / Testimonial Builder: Capture Your Impact&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-600 mb-8"&gt;Systematically collect evidence of your value and client successes. This builds social proof and fuels your future marketing and sales efforts.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;Client/Project Name:&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;The Problem They Faced:&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-500 mb-2"&gt;Describe the specific challenge the client was experiencing before you stepped in.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;My Solution &amp; Actions Taken:&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-500 mb-2"&gt;What specific strategies, processes, or leadership did you provide?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;Tangible Results &amp; Impact:&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-500 mb-2"&gt;Quantifiable outcomes (e.g., X% increase, saved $Y, reduced Z time). How did you make them *feel*?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-lg font-semibold text-gray-800 mb-2"&gt;Key Quote / Testimonial (if available):&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-500 mb-2"&gt;A powerful statement from the client about your impact.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Networking Relationship Tracker --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mt-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-center text-gray-900 mb-6"&gt;Nurture Your Network: Relationship Tracker&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-600 mb-8"&gt;Your network is your net worth. Track your "hive" of key relationships and your next actions to stay connected and generate referrals.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="overflow-x-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;table class="w-full text-left text-sm text-gray-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;thead class="text-xs text-gray-700 uppercase bg-gray-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="py-3 px-6"&gt;Name&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="py-3 px-6"&gt;Why it matters&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="py-3 px-6"&gt;How I can support them&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="py-3 px-6"&gt;Last Connected&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="py-3 px-6"&gt;Next Action&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="py-3 px-6"&gt;&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tbody id="networkTableBody"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;!-- Network items will be inserted here by JS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-6 flex flex-col sm:flex-row gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="networkName" placeholder="Name" class="flex-1 p-2 border border-gray-300 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="networkWhy" placeholder="Why it matters" class="flex-1 p-2 border border-gray-300 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="networkSupport" placeholder="How I support them" class="flex-1 p-2 border border-gray-300 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="date" id="networkLastConnected" class="flex-1 p-2 border border-gray-300 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="networkNextAction" placeholder="Next Action" class="flex-1 p-2 border border-gray-300 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="addNetworkBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200"&gt;Add Relationship&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Basic Sales Pipeline Tracker --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mt-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-center text-gray-900 mb-6"&gt;Manage Your Sales Pipeline&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center text-gray-600 mb-8"&gt;Keep a short, focused list of active prospects and move them through your sales flow. Sales is a rhythm, not a mystery.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-4" id="pipelineList"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Pipeline items will be inserted here by JS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-6 flex flex-col sm:flex-row gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="pipelineProspect" placeholder="Prospect Name" class="flex-1 p-2 border border-gray-300 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select id="pipelineStage" class="flex-1 p-2 border border-gray-300 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="Intro"&gt;Intro&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="Conversation"&gt;Conversation&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="Proposal"&gt;Proposal&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="Close"&gt;Close&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="pipelineNextStep" placeholder="Next Step" class="flex-1 p-2 border border-gray-300 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="addPipelineBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200"&gt;Add Prospect&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Financial Modeler</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const retainerClientsSlider = document.getElementById('retainerClients');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const retainerRateSlider = document.getElementById('retainerRate');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const projectRevenueSlider = document.getElementById('projectRevenue');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalRevenueEl = document.getElementById('totalRevenue');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const retainerClientsValueEl = document.getElementById('retainerClientsValue');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const retainerRateValueEl = document.getElementById('retainerRateValue');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const projectRevenueValueEl = document.getElementById('projectRevenueValue');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let revenueChart;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>function formatCurrency(value) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>function updateFinancials() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const clients = parseInt(retainerClientsSlider.value);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const rate = parseInt(retainerRateSlider.value);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const projects = parseInt(projectRevenueSlider.value);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const retainerRevenue = clients * rate * 12;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const total = retainerRevenue + projects;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>retainerClientsValueEl.textContent = clients;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>retainerRateValueEl.textContent = formatCurrency(rate);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>projectRevenueValueEl.textContent = formatCurrency(projects);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>totalRevenueEl.textContent = formatCurrency(total);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Update chart</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (revenueChart) { // Check if chart is initialized</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>revenueChart.data.datasets[0].data = [retainerRevenue, projects];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>revenueChart.update();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>function createChart() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const ctx = document.getElementById('revenueChart').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>revenueChart = new Chart(ctx, {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: 'doughnut',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>labels: ['Retainer Revenue', 'Project Revenue'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>datasets: [{</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>data: [288000, 12000], // Initial values</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>backgroundColor: ['#059669', '#F59E0B'], // emerald-600, amber-500</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>borderColor: ['#F3F4F6'],</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>borderWidth: 4</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>options: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>responsive: true,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>maintainAspectRatio: false,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>cutout: '70%',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>plugins: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>legend: {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>position: 'bottom',</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>labels: {</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>padding: 20,</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>boxWidth: 12,</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>font: {</p>
+<p class="p1"><span class="Apple-converted-space">                                      </span>size: 14</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>tooltip: {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>callbacks: {</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>label: function(context) {</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>return `${context.label}: ${formatCurrency(context.raw)}`;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (retainerClientsSlider) retainerClientsSlider.addEventListener('input', updateFinancials);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (retainerRateSlider) retainerRateSlider.addEventListener('input', updateFinancials);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (projectRevenueSlider) projectRevenueSlider.addEventListener('input', updateFinancials);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>createChart();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateFinancials(); // Call initially to set values and chart</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Time-Boxing Grid</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const timeBoxGrid = document.getElementById('timeBoxGrid');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const timeSlots = ['8-9am', '9-10am', '10-11am', '11-12pm', '12-1pm', '1-2pm', '2-3pm', '3-4pm'];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let slot of timeSlots) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (let i = 0; i &lt; 5; i++) { // 5 days (Mon-Fri)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const block = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>block.classList.add('time-block', 'p-2', 'border', 'border-gray-200', 'rounded', 'cursor-pointer', 'hover:bg-amber-200', 'transition');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>block.textContent = slot;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>block.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>block.classList.toggle('selected');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>timeBoxGrid.appendChild(block);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Confidence Blockers</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const blockerItems = document.querySelectorAll('.blocker-item');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>blockerItems.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>item.addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const checkbox = this.querySelector('input[type="checkbox"]');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>checkbox.checked = !checkbox.checked;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.classList.toggle('resolved', checkbox.checked);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Inner Nerd/Role Selector</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const roleButtons = document.querySelectorAll('#roleSelector .role-button');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>roleButtons.forEach(button =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>button.addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roleButtons.forEach(btn =&gt; btn.classList.remove('selected'));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.classList.add('selected');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Problem-to-Value Service Grid</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const serviceTableBody = document.getElementById('serviceTableBody');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const addServiceBtn = document.getElementById('addServiceBtn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let services = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>function renderServices() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>serviceTableBody.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>services.forEach((svc, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const row = serviceTableBody.insertRow();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>row.classList.add('bg-white', 'border-b', 'hover:bg-gray-50');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>row.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td class="py-4 px-6"&gt;${svc.problem}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td class="py-4 px-6"&gt;${svc.value}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td class="py-4 px-6 text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button data-index="${index}" class="delete-service-btn font-medium text-red-600 hover:underline"&gt;Delete&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>document.querySelectorAll('.delete-service-btn').forEach(button =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>button.addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const index = parseInt(this.dataset.index);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>services.splice(index, 1);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>renderServices();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (addServiceBtn) { // Check if element exists before adding listener</p>
+<p class="p1"><span class="Apple-converted-space">                </span>addServiceBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const problem = document.getElementById('serviceProblem').value;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const value = document.getElementById('serviceValue').value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (problem &amp;&amp; value) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>services.push({ problem, value });</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>document.getElementById('serviceProblem').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>document.getElementById('serviceValue').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>renderServices();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderServices();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Networking Relationship Tracker</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const networkTableBody = document.getElementById('networkTableBody');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const addNetworkBtn = document.getElementById('addNetworkBtn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let relationships = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>function renderNetwork() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>networkTableBody.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>relationships.forEach((rel, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const row = networkTableBody.insertRow();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>row.classList.add('bg-white', 'border-b', 'hover:bg-gray-50');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>row.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td class="py-4 px-6 font-medium text-gray-900 whitespace-nowrap"&gt;${rel.name}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td class="py-4 px-6"&gt;${rel.why}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td class="py-4 px-6"&gt;${rel.support}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td class="py-4 px-6"&gt;${rel.lastConnected}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td class="py-4 px-6"&gt;${rel.nextAction}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td class="py-4 px-6 text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button data-index="${index}" class="delete-network-btn font-medium text-red-600 hover:underline"&gt;Delete&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>document.querySelectorAll('.delete-network-btn').forEach(button =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>button.addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const index = parseInt(this.dataset.index);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>relationships.splice(index, 1);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>renderNetwork();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (addNetworkBtn) { // Check if element exists</p>
+<p class="p1"><span class="Apple-converted-space">                </span>addNetworkBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const name = document.getElementById('networkName').value;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const why = document.getElementById('networkWhy').value;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const support = document.getElementById('networkSupport').value;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const lastConnected = document.getElementById('networkLastConnected').value;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const nextAction = document.getElementById('networkNextAction').value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (name &amp;&amp; why &amp;&amp; support &amp;&amp; lastConnected &amp;&amp; nextAction) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>relationships.push({ name, why, support, lastConnected, nextAction });</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>document.getElementById('networkName').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>document.getElementById('networkWhy').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>document.getElementById('networkSupport').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>document.getElementById('networkLastConnected').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>document.getElementById('networkNextAction').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>renderNetwork();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderNetwork();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Basic Sales Pipeline Tracker</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const pipelineList = document.getElementById('pipelineList');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const addPipelineBtn = document.getElementById('addPipelineBtn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let pipeline = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>function renderPipeline() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>pipelineList.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>pipeline.forEach((item, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const div = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>div.classList.add('flex', 'items-center', 'justify-between', 'bg-gray-50', 'p-3', 'rounded-lg', 'border', 'border-gray-200');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>div.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex-1 text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-semibold text-gray-900"&gt;${item.prospect}&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-600"&gt;Stage: &lt;span class="font-medium text-emerald-700"&gt;${item.stage}&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-600"&gt;Next: ${item.nextStep}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button data-index="${index}" class="delete-pipeline-btn bg-red-500 hover:bg-red-600 text-white p-2 rounded-lg text-xs"&gt;Delete&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>pipelineList.appendChild(div);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>document.querySelectorAll('.delete-pipeline-btn').forEach(button =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>button.addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const index = parseInt(this.dataset.index);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>pipeline.splice(index, 1);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>renderPipeline();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (addPipelineBtn) { // Check if element exists</p>
+<p class="p1"><span class="Apple-converted-space">                </span>addPipelineBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const prospect = document.getElementById('pipelineProspect').value;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const stage = document.getElementById('pipelineStage').value;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const nextStep = document.getElementById('pipelineNextStep').value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (prospect &amp;&amp; nextStep) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>pipeline.push({ prospect, stage, nextStep });</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>document.getElementById('pipelineProspect').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>document.getElementById('pipelineStage').value = 'Intro';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>document.getElementById('pipelineNextStep').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>renderPipeline();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderPipeline();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Daily Ops Power Hour</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dailyOpsItems = document.querySelectorAll('.daily-ops-item');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>dailyOpsItems.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>item.addEventListener('click', function(event) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Only toggle checkbox and class if the click wasn't directly on the textarea</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (event.target.tagName !== 'TEXTAREA') {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const checkbox = this.querySelector('input[type="checkbox"]');</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>checkbox.checked = !checkbox.checked;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>this.classList.toggle('completed', checkbox.checked);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Key Distinctions Toggles</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const distinctionItems = document.querySelectorAll('.distinction-item');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>distinctionItems.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>item.addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const details = this.querySelector('.distinction-details');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (details) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>details.classList.toggle('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 5 Laws of Stratospheric Success Toggles</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const lawToggleButtons = document.querySelectorAll('.law-toggle-button');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lawToggleButtons.forEach(button =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>button.addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const details = this.querySelector('.law-details');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (details) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>details.classList.toggle('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>this.classList.toggle('active'); // Add/remove active class for styling</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Launch Checklist</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const launchChecklistItems = document.querySelectorAll('.launch-checklist-item');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>launchChecklistItems.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>item.addEventListener('click', function(event) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Only toggle checkbox and class if the click wasn't directly on the textarea</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (event.target.tagName !== 'TEXTAREA') {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const checkbox = this.querySelector('input[type="checkbox"]');</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>checkbox.checked = !checkbox.checked;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>this.classList.toggle('completed', checkbox.checked);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Client Onboarding Checklist</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const onboardingChecklistItems = document.querySelectorAll('.onboarding-checklist-item');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>onboardingChecklistItems.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>item.addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const checkbox = this.querySelector('input[type="checkbox"]');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>checkbox.checked = !checkbox.checked;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.classList.toggle('completed', checkbox.checked);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
