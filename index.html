@@ -153,7 +153,7 @@
             <div class="max-w-2xl mx-auto mt-12">
                 <h3 class="text-2xl font-semibold text-center text-gray-800 mb-4">Reflect: Why Fractional?</h3>
                 <p class="text-center text-gray-500 mb-6">What excites you most about working for businesses that aren't part of the Fortune 2000? What values or experiences align with the needs of small-to-midsize businesses?</p>
-                <textarea rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Journal your thoughts here..."></textarea>
+                <textarea id="reflectWhyFractional" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Journal your thoughts here..."></textarea>
             </div>
         </section>
 
@@ -209,7 +209,7 @@
                 <div>
                     <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Your "Walking MBA": Own Your Wisdom</h3>
                     <p class="text-center text-gray-500 mb-6">Your career has already prepared you. Reflect on experiences that taught you leadership, adaptability, or emotional intelligence. This isn't just your resume; it's your hard-earned pattern recognition and strategic instincts. What unique insights do you bring to the table that others might not?</p>
-                    <textarea rows="6" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Example: Leading a complex cross-functional project during a crisis taught me calm under pressure and fostered extreme adaptability. This proves I can navigate uncertainty for clients."></textarea>
+                    <textarea id="walkingMBA" rows="6" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Example: Leading a complex cross-functional project during a crisis taught me calm under pressure and fostered extreme adaptability. This proves I can navigate uncertainty for clients."></textarea>
 
                     <h3 class="text-2xl font-semibold text-gray-800 mb-4 mt-8 text-center">The 5 Laws of Stratospheric Success</h3>
                     <p class="text-center text-gray-500 mb-6">Giving isn't soft; it's strategic. Click each law to understand how generosity builds visibility, trust, and confidence. Consider how you apply them.</p>
@@ -261,18 +261,18 @@
                     <div class="space-y-4 mb-8">
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">Year 1 Goals:</label>
-                            <input type="text" placeholder="Revenue: $X, Client Load: Y, Time Committed: Z hrs/week" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 mb-2">
-                            <input type="text" placeholder="Network Goal, Marketing Goal, Lifestyle Priorities" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                            <input type="text" id="goalsYear1" placeholder="Revenue: $X, Client Load: Y, Time Committed: Z hrs/week" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 mb-2">
+                            <input type="text" id="goalsYear1Details" placeholder="Network Goal, Marketing Goal, Lifestyle Priorities" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
                         </div>
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">Year 2 Goals:</label>
-                            <input type="text" placeholder="Revenue: $X, Client Load: Y, Time Committed: Z hrs/week" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 mb-2">
-                            <input type="text" placeholder="Network Goal, Marketing Goal, Lifestyle Priorities" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                            <input type="text" id="goalsYear2" placeholder="Revenue: $X, Client Load: Y, Time Committed: Z hrs/week" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 mb-2">
+                            <input type="text" id="goalsYear2Details" placeholder="Network Goal, Marketing Goal, Lifestyle Priorities" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
                         </div>
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">My Lifestyle Priorities (Time, Rhythm, Purpose, Autonomy):</label>
                             <p class="text-sm text-gray-500 mb-2">How will your business align with the life you want to live? Define your non-financial goals here.</p>
-                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Example: 20 hours/week, flexible schedule for family, work that fulfills my purpose, complete autonomy in client selection."></textarea>
+                            <textarea id="lifestylePriorities" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Example: 20 hours/week, flexible schedule for family, work that fulfills my purpose, complete autonomy in client selection."></textarea>
                         </div>
                     </div>
 
@@ -307,17 +307,17 @@
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">Your "Why" - What lights you up? (Your "I believe..." statement)</label>
                             <p class="text-sm text-gray-500 mb-2">Why this path? Why now? This is the core belief that drives you and will attract like-minded clients. Example: "I believe business clarity changes everything. When systems align and support the business, everything just flows."</p>
-                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Start with: 'I believe...'"></textarea>
+                            <textarea id="valueWhy" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Start with: 'I believe...'"></textarea>
                         </div>
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">Your "What" - What pain do you solve? What transformation do you bring?</label>
                             <p class="text-sm text-gray-500 mb-2">List 3-5 specific business pains you alleviate and the positive outcomes you deliver. Clients buy relief, not just tasks. Example: "I turn bottlenecks into breathing room."</p>
-                            <textarea rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="List specific pains and their corresponding transformations (e.g., Operations chaos -> brings rhythm and structure)."></textarea>
+                            <textarea id="valueWhat" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="List specific pains and their corresponding transformations (e.g., Operations chaos -> brings rhythm and structure)."></textarea>
                         </div>
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">Your "How" - What personal principles guide the way you work and lead?</label>
                             <p class="text-sm text-gray-500 mb-2">Think about your unique leadership style, core values, or guiding mantras that define your approach. Example: "Lead with empathy, simplify complexity, create sustainable rhythm."</p>
-                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder=""></textarea>
+                            <textarea id="valueHow" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder=""></textarea>
                         </div>
                     </div>
 
@@ -345,7 +345,7 @@
 
                     <h3 class="text-2xl font-semibold text-gray-800 mb-4 mt-8 text-center">Identify Your Target Client</h3>
                     <p class="text-center text-gray-500 mb-6">Fractional work isn't about chasing demographics; it's about spotting signals of pain. Identify the common struggles your ideal client faces. When they're ready for help, what do they say?</p>
-                    <textarea rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Example: 'Everything is stuck in my head.' 'I'm drowning in decisions.' 'We need strategic oversight without the full-time cost.'"></textarea>
+                    <textarea id="targetClient" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Example: 'Everything is stuck in my head.' 'I'm drowning in decisions.' 'We need strategic oversight without the full-time cost.'"></textarea>
                 </div>
             </div>
         </section>
@@ -373,23 +373,23 @@
                     <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Your Daily Ops Power Hour</h3>
                     <p class="text-center text-gray-500 mb-6">Dedicate one focused hour each day to run your business, not just react to it. This builds consistency and momentum. It's the hour where you run the machine.</p>
                     <div class="space-y-4">
-                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-task="visibility">
                             <input type="checkbox" id="dailyOpsVisibility" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                             <textarea id="dailyOpsVisibilityText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Visibility: Post, comment, or queue up a LinkedIn thought"></textarea>
                         </div>
-                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-task="pipeline">
                             <input type="checkbox" id="dailyOpsPipeline" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                             <textarea id="dailyOpsPipelineText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Pipeline: Check your follow-up wall, act where needed"></textarea>
                         </div>
-                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-task="service">
                             <input type="checkbox" id="dailyOpsService" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                             <textarea id="dailyOpsServiceText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Service: Review client project/tasks, prep for power hour"></textarea>
                         </div>
-                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-task="admin">
                             <input type="checkbox" id="dailyOpsAdmin" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                             <textarea id="dailyOpsAdminText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Admin: Send invoices, check finances"></textarea>
                         </div>
-                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-task="reset">
                             <input type="checkbox" id="dailyOpsReset" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                             <textarea id="dailyOpsResetText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Reset: Plan tomorrow, review time blocks"></textarea>
                         </div>
@@ -410,24 +410,7 @@
                                 </tr>
                             </thead>
                             <tbody id="marketingTableBody">
-                                <tr class="bg-white border-b hover:bg-gray-50">
-                                    <td class="py-4 px-6 font-medium text-gray-900 whitespace-nowrap">LinkedIn</td>
-                                    <td class="py-4 px-6">2x/week</td>
-                                    <td class="py-4 px-6">Visibility & Thought Leadership</td>
-                                    <td class="py-4 px-6 text-right"><button data-index="0" class="delete-marketing-btn font-medium text-red-600 hover:underline">Delete</button></td>
-                                </tr>
-                                <tr class="bg-white border-b hover:bg-gray-50">
-                                    <td class="py-4 px-6 font-medium text-gray-900 whitespace-nowrap">1:1 Coffee/Zoom</td>
-                                    <td class="py-4 px-6">3x/week</td>
-                                    <td class="py-4 px-6">Relationships & Referrals</td>
-                                    <td class="py-4 px-6 text-right"><button data-index="1" class="delete-marketing-btn font-medium text-red-600 hover:underline">Delete</button></td>
-                                </tr>
-                                <tr class="bg-white border-b hover:bg-gray-50">
-                                    <td class="py-4 px-6 font-medium text-gray-900 whitespace-nowrap">Email Newsletter</td>
-                                    <td class="py-4 px-6">1x/month</td>
-                                    <td class="py-4 px-6">Stay in Conversation</td>
-                                    <td class="py-4 px-6 text-right"><button data-index="2" class="delete-marketing-btn font-medium text-red-600 hover:underline">Delete</button></td>
-                                </tr>
+                                <!-- Marketing items will be inserted here by JS -->
                             </tbody>
                         </table>
                     </div>
@@ -488,37 +471,37 @@
                     <p class="text-center text-gray-600 mb-8">The client journey begins with your visibility, generosity, and clarity. It's about getting "tapped."</p>
                     <div>
                         <label class="block text-lg font-semibold text-gray-800 mb-2">Who already knows you deliver value (even if they've never paid you for it)?</label>
-                        <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="List names or types of people/organizations..."></textarea>
+                        <textarea id="realSalesPathValueDeliverers" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="List names or types of people/organizations..."></textarea>
                     </div>
                     <div class="mt-6">
                         <label class="block text-lg font-semibold text-gray-800 mb-2">Name someone you'll reconnect with this week (no pitch, just presence):</label>
-                        <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Person's Name">
+                        <input type="text" id="realSalesPathReconnectPerson" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Person's Name">
                     </div>
                 </div>
 
                 <!-- Ignition: Your Entrepreneurial Energy -->
                 <div class="lg:col-span-2 bg-gray-50 p-8 rounded-2xl border border-gray-200 mt-8">
-                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Ignition: Your Entrepreneurial Energy</h3>
+                    <h3 class="text-2xl font-bold text-center text-gray-900 mb-6">Ignition: Your Entrepreneurial Energy</h3>
                     <p class="text-center text-gray-600 mb-8">Being Fractional is a posture: you are the guide, the presence, the clarity-bringer. How will you embody this energy?</p>
                     <div class="space-y-6">
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">What's one quick win you can deliver in your first week with a client?</label>
-                            <textarea rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                            <textarea id="ignitionQuickWin" rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
                         </div>
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">What boundary will you protect to keep your energy strong?</label>
-                            <textarea rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                            <textarea id="ignitionBoundary" rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
                         </div>
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">What's one way you'll communicate that says: "I'm not your vendor - I'm your partner."?</label>
-                            <textarea rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                            <textarea id="ignitionCommunicatePartner" rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
                         </div>
                     </div>
                 </div>
 
                 <!-- Your Support Team / Hive Coordinator -->
                 <div class="lg:col-span-2 bg-gray-50 p-8 rounded-2xl border border-gray-200 mt-8">
-                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Your Support Team: We Rise Together</h3>
+                    <h3 class="text-2xl font-bold text-center text-gray-900 mb-6">Your Support Team: We Rise Together</h3>
                     <p class="text-center text-gray-600 mb-8">You are not a solo act. Nurture your support network. Don't disappear into doubt; keep showing up and checking in.</p>
                     <div>
                         <label class="block text-lg font-semibold text-gray-800 mb-2" for="hiveCoordinator">Who is your designated "Hive Coordinator" (accountability partner)?</label>
@@ -592,70 +575,70 @@
                                 <input type="checkbox" id="launchGoalsSet" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                                 My Year 1 & 2 Goals are clear and measurable (Class 3)
                             </label>
-                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my goals: e.g., 'Financial targets set. Need to define network goals.'"></textarea>
+                            <textarea data-id="launchGoalsSet" rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my goals: e.g., 'Financial targets set. Need to define network goals.'"></textarea>
                         </div>
                         <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
                             <label class="flex items-center text-lg text-gray-700 mb-2" for="launchValueDefined">
                                 <input type="checkbox" id="launchValueDefined" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                                 My Value Proposition (Why, What, How) is clearly articulated (Class 3)
                             </label>
-                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my value prop: e.g., 'Refined my 'I believe' statement. Focus on Founder in the Weeds pain.'"></textarea>
+                            <textarea data-id="launchValueDefined" rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my value prop: e.g., 'Refined my 'I believe' statement. Focus on Founder in the Weeds pain.'"></textarea>
                         </div>
                         <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
                             <label class="flex items-center text-lg text-gray-700 mb-2" for="launchNicheSelected">
                                 <input type="checkbox" id="launchNicheSelected" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                                 My "Inner Nerd" (core discipline) is selected and understood (Class 1)
                             </label>
-                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my niche: e.g., 'Confirmed Fractional COO. Target growing tech startups.'"></textarea>
+                            <textarea data-id="launchNicheSelected" rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my niche: e.g., 'Confirmed Fractional COO. Target growing tech startups.'"></textarea>
                         </div>
                         <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
                             <label class="flex items-center text-lg text-gray-700 mb-2" for="launchReferabilityStory">
                                 <input type="checkbox" id="launchReferabilityStory" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                                 My Referability Story is drafted and concise (Class 3)
                             </label>
-                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my referability story: e.g., 'Practiced it with my accountability partner. Feels natural.'"></textarea>
+                            <textarea data-id="launchReferabilityStory" rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my referability story: e.g., 'Practiced it with my accountability partner. Feels natural.'"></textarea>
                         </div>
                         <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
                             <label class="flex items-center text-lg text-gray-700 mb-2" for="launchConfidenceBlockers">
                                 <input type="checkbox" id="launchConfidenceBlockers" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                                 I have identified and begun addressing my confidence blockers (Class 2)
                             </label>
-                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on blockers: e.g., 'Working on 'fear of selling' by practicing discovery calls.'"></textarea>
+                            <textarea data-id="launchConfidenceBlockers" rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on blockers: e.g., 'Working on 'fear of selling' by practicing discovery calls.'"></textarea>
                         </div>
                         <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
                             <label class="flex items-center text-lg text-gray-700 mb-2" for="launchWalkingMBA">
                                 <input type="checkbox" id="launchWalkingMBA" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                                 I own my "Walking MBA" and unique wisdom (Class 2)
                             </label>
-                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on Walking MBA: e.g., 'Documented 3 key experiences that demonstrate strategic impact.'"></textarea>
+                            <textarea data-id="launchWalkingMBA" rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on Walking MBA: e.g., 'Documented 3 key experiences that demonstrate strategic impact.'"></textarea>
                         </div>
                         <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
                             <label class="flex items-center text-lg text-gray-700 mb-2" for="launchTimeBoxing">
                                 <input type="checkbox" id="launchTimeBoxing" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                                 My Ideal Week / Time-Boxing strategy is planned (Class 4)
                             </label>
-                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on time-boxing: e.g., 'Blocked out 2 power hours daily for client work and 1 for biz dev.'"></textarea>
+                            <textarea data-id="launchTimeBoxing" rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on time-boxing: e.g., 'Blocked out 2 power hours daily for client work and 1 for biz dev.'"></textarea>
                         </div>
                         <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
                             <label class="flex items-center text-lg text-gray-700 mb-2" for="launchDailyOps">
                                 <input type="checkbox" id="launchDailyOps" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                                 I have a plan for my Daily Ops Power Hour (Class 4)
                             </label>
-                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on Daily Ops: e.g., 'Morning routine includes LinkedIn thought + pipeline check.'"></textarea>
+                            <textarea data-id="launchDailyOps" rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on Daily Ops: e.g., 'Morning routine includes LinkedIn thought + pipeline check.'"></textarea>
                         </div>
                         <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
                             <label class="flex items-center text-lg text-gray-700 mb-2" for="launchMarketingRhythm">
                                 <input type="checkbox" id="launchMarketingRhythm" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                                 My Marketing Flywheel rhythm is established (Class 4)
                             </label>
-                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on marketing: e.g., 'Planning 2 LinkedIn posts/week and 3 coffee chats.'"></textarea>
+                            <textarea data-id="launchMarketingRhythm" rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on marketing: e.g., 'Planning 2 LinkedIn posts/week and 3 coffee chats.'"></textarea>
                         </div>
                         <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
                             <label class="flex items-center text-lg text-gray-700 mb-2" for="launchFollowUpCadence">
                                 <input type="checkbox" id="launchFollowUpCadence" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
                                 My Follow-Up Cadence is understood (Class 4)
                             </label>
-                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on follow-up: e.g., 'Automated thank-you after meetings. Monthly value email for network.'"></textarea>
+                            <textarea data-id="launchFollowUpCadence" rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on follow-up: e.g., 'Automated thank-you after meetings. Monthly value email for network.'"></textarea>
                         </div>
                     </div>
                 </div>
@@ -699,23 +682,23 @@
                     <div class="space-y-6">
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">Objection: "You're too expensive."</label>
-                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="My Response: Focus on ROI, expertise on Day 1, and the cost savings vs. a full-time hire (revisit Class 1 financials)."></textarea>
+                            <textarea id="objectionTooExpensive" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="My Response: Focus on ROI, expertise on Day 1, and the cost savings vs. a full-time hire (revisit Class 1 financials)."></textarea>
                         </div>
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">Objection: "We just need someone full-time."</label>
-                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="My Response: Highlight the speed of expertise, agility, and flexibility of fractional vs. the long ramp-up and overhead of full-time (revisit Class 1 distinctions)."></textarea>
+                            <textarea id="objectionFullTime" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="My Response: Highlight the speed of expertise, agility, and flexibility of fractional vs. the long ramp-up and overhead of full-time (revisit Class 1 distinctions)."></textarea>
                         </div>
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">Objection: "We're not ready for this type of role yet."</label>
-                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="My Response: Reframe as a strategic partnership now to prevent future pain. Suggest a smaller project or assessment to prove value first (revisit Class 3 services)."></textarea>
+                            <textarea id="objectionNotReady" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="My Response: Reframe as a strategic partnership now to prevent future pain. Suggest a smaller project or assessment to prove value first (revisit Class 3 services)."></textarea>
                         </div>
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">Add Your Own Common Objection:</label>
-                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Objection: "></textarea>
+                            <textarea id="objectionCustom" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Objection: "></textarea>
                         </div>
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">My Prepared Response:</label>
-                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Response: "></textarea>
+                            <textarea id="responseCustom" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Response: "></textarea>
                         </div>
                     </div>
                 </div>
@@ -727,27 +710,27 @@
                     <div class="space-y-6">
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">Client/Project Name:</label>
-                            <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                            <input type="text" id="caseStudyClientName" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
                         </div>
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">The Problem They Faced:</label>
                             <p class="text-sm text-gray-500 mb-2">Describe the specific challenge the client was experiencing before you stepped in.</p>
-                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                            <textarea id="caseStudyProblem" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
                         </div>
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">My Solution & Actions Taken:</label>
                             <p class="text-sm text-gray-500 mb-2">What specific strategies, processes, or leadership did you provide?</p>
-                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                            <textarea id="caseStudySolution" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
                         </div>
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">Tangible Results & Impact:</label>
                             <p class="text-sm text-gray-500 mb-2">Quantifiable outcomes (e.g., X% increase, saved $Y, reduced Z time). How did you make them *feel*?</p>
-                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                            <textarea id="caseStudyResults" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
                         </div>
                         <div>
                             <label class="block text-lg font-semibold text-gray-800 mb-2">Key Quote / Testimonial (if available):</label>
                             <p class="text-sm text-gray-500 mb-2">A powerful statement from the client about your impact.</p>
-                            <textarea rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                            <textarea id="caseStudyQuote" rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
                         </div>
                     </div>
                 </div>
@@ -807,324 +790,704 @@
         </section>
     </main>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Financial Modeler
-            const retainerClientsSlider = document.getElementById('retainerClients');
-            const retainerRateSlider = document.getElementById('retainerRate');
-            const projectRevenueSlider = document.getElementById('projectRevenue');
-            const totalRevenueEl = document.getElementById('totalRevenue');
-            
-            const retainerClientsValueEl = document.getElementById('retainerClientsValue');
-            const retainerRateValueEl = document.getElementById('retainerRateValue');
-            const projectRevenueValueEl = document.getElementById('projectRevenueValue');
+    <script type="module">
+        // Firebase Imports
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-            let revenueChart;
+        // Global Firebase variables
+        let app;
+        let db;
+        let auth;
+        let userId = 'anonymous'; // Default to anonymous
+        let isAuthReady = false;
+        let saveTimeout; // For debouncing saves
 
-            function formatCurrency(value) {
-                return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(value);
-            }
+        const DEBOUNCE_DELAY = 1000; // 1 second debounce for text inputs
 
-            function updateFinancials() {
-                const clients = parseInt(retainerClientsSlider.value);
-                const rate = parseInt(retainerRateSlider.value);
-                const projects = parseInt(projectRevenueSlider.value);
+        // Global DOM element references (declared here, initialized in DOMContentLoaded)
+        let retainerClientsSlider;
+        let retainerRateSlider;
+        let projectRevenueSlider;
+        let totalRevenueEl;
+        let retainerClientsValueEl;
+        let retainerRateValueEl;
+        let projectRevenueValueEl;
+        let revenueChart; // Chart.js instance
 
-                const retainerRevenue = clients * rate * 12;
-                const total = retainerRevenue + projects;
+        let goalsYear1;
+        let goalsYear1Details;
+        let goalsYear2;
+        let goalsYear2Details;
+        let lifestylePriorities;
 
-                retainerClientsValueEl.textContent = clients;
-                retainerRateValueEl.textContent = formatCurrency(rate);
-                projectRevenueValueEl.textContent = formatCurrency(projects);
-                totalRevenueEl.textContent = formatCurrency(total);
+        let valueWhy;
+        let valueWhat;
+        let valueHow;
+        let targetClient;
+        let referabilityStoryTextareas; // NodeList for referability textareas
 
-                // Update chart
-                if (revenueChart) { // Check if chart is initialized
-                    revenueChart.data.datasets[0].data = [retainerRevenue, projects];
-                    revenueChart.update();
-                }
-            }
+        let roleButtons; // NodeList for inner nerd buttons
+        let distinctionItems; // NodeList for distinction items
+        let reflectWhyFractionalTextarea;
 
-            function createChart() {
-                const ctx = document.getElementById('revenueChart').getContext('2d');
-                revenueChart = new Chart(ctx, {
-                    type: 'doughnut',
-                    data: {
-                        labels: ['Retainer Revenue', 'Project Revenue'],
-                        datasets: [{
-                            data: [288000, 12000], // Initial values
-                            backgroundColor: ['#059669', '#F59E0B'], // emerald-600, amber-500
-                            borderColor: ['#F3F4F6'],
-                            borderWidth: 4
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        cutout: '70%',
-                        plugins: {
-                            legend: {
-                                position: 'bottom',
-                                labels: {
-                                    padding: 20,
-                                    boxWidth: 12,
-                                    font: {
-                                      size: 14
-                                    }
-                                }
-                            },
-                            tooltip: {
-                                callbacks: {
-                                    label: function(context) {
-                                        return `${context.label}: ${formatCurrency(context.raw)}`;
-                                    }
-                                }
+        let blockerItems; // NodeList for confidence blockers
+        let walkingMBATextarea;
+        let lawToggleButtons; // NodeList for laws of success
+
+        let serviceTableBody;
+        let addServiceBtn;
+        let services = []; // Array for service grid data
+
+        let timeBoxGrid;
+        let timeSlots = ['8-9am', '9-10am', '10-11am', '11-12pm', '12-1pm', '1-2pm', '2-3pm', '3-4pm'];
+        const dayHeaders = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+
+        let dailyOpsItems; // NodeList for daily ops items
+
+        let marketingRhythm = [ // Default marketing data
+            { channel: 'LinkedIn', frequency: '2x/week', purpose: 'Visibility & Thought Leadership' },
+            { channel: '1:1 Coffee/Zoom', frequency: '3x/week', purpose: 'Relationships & Referrals' },
+            { channel: 'Email Newsletter', frequency: '1x/month', purpose: 'Stay in Conversation' },
+        ];
+        let marketingTableBody;
+        let addMarketingBtn;
+
+        let launchChecklistItems; // NodeList for launch checklist items
+        let onboardingChecklistItems; // NodeList for onboarding checklist items
+
+        let objectionTooExpensive;
+        let objectionFullTime;
+        let objectionNotReady;
+        let objectionCustom;
+        let responseCustom;
+
+        let caseStudyClientName;
+        let caseStudyProblem;
+        let caseStudySolution;
+        let caseStudyResults;
+        let caseStudyQuote;
+
+        let networkTableBody;
+        let addNetworkBtn;
+        let relationships = []; // Array for network relationships
+
+        let pipelineList;
+        let addPipelineBtn;
+        let pipeline = []; // Array for sales pipeline
+
+        let youAreTheOfferStatement;
+        let realSalesPathValueDeliverers;
+        let realSalesPathReconnectPerson;
+        let ignitionQuickWin;
+        let ignitionBoundary;
+        let ignitionCommunicatePartner;
+        let hiveCoordinator;
+        let checkInCadence;
+
+
+        // Initialize Firebase and Authenticate
+        const initFirebase = async () => {
+            const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+            if (firebaseConfig && firebaseConfig.apiKey) { // Ensure apiKey exists for Firebase to be useful
+                try {
+                    app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+
+                    onAuthStateChanged(auth, async (user) => {
+                        if (user) {
+                            userId = user.uid;
+                            console.log("Authenticated user:", userId);
+                        } else {
+                            console.log("No user found, signing in anonymously...");
+                            try {
+                                await signInAnonymously(auth);
+                                userId = auth.currentUser.uid;
+                                console.log("Signed in anonymously. User ID:", userId);
+                            } catch (anonError) {
+                                console.error("Anonymous sign-in failed:", anonError);
+                                userId = crypto.randomUUID(); // Fallback to a random ID if even anonymous fails
+                                console.warn("Using a random UUID for user ID. Data will not persist across browser sessions if anonymous sign-in fails.");
                             }
                         }
+                        isAuthReady = true;
+                        loadDashboardData(); // Load data once authentication is ready
+                    });
+
+                    // Try signing in with custom token if available (Canvas environment)
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        try {
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                            console.log("Signed in with custom token.");
+                        } catch (customTokenError) {
+                            console.error("Custom token sign-in failed, trying anonymous:", customTokenError);
+                            try {
+                                await signInAnonymously(auth);
+                                userId = auth.currentUser.uid;
+                                console.log("Signed in anonymously after custom token failure. User ID:", userId);
+                            } catch (anonError) {
+                                console.error("Anonymous sign-in failed after custom token failure:", anonError);
+                                userId = crypto.randomUUID();
+                                console.warn("Using a random UUID for user ID. Data will not persist across browser sessions.");
+                            }
+                        }
+                    } else if (!auth.currentUser) {
+                         // If no custom token and no current user, sign in anonymously
+                        try {
+                            await signInAnonymously(auth);
+                            userId = auth.currentUser.uid;
+                            console.log("Signed in anonymously (no custom token). User ID:", userId);
+                        } catch (anonError) {
+                            console.error("Anonymous sign-in failed:", anonError);
+                            userId = crypto.randomUUID();
+                            console.warn("Using a random UUID for user ID. Data will not persist across browser sessions if anonymous sign-in fails.");
+                        }
                     }
-                });
+
+                } catch (e) {
+                    console.error("Error initializing Firebase:", e);
+                    isAuthReady = true; // Still allow dashboard to load, but without cloud sync
+                    loadDashboardDataLocally(); // Fallback to local storage if Firebase fails to initialize
+                }
+            } else {
+                console.warn("Firebase config or API key not found. Running in local-only mode (no cloud persistence).");
+                isAuthReady = true;
+                loadDashboardDataLocally(); // Fallback to local storage if no Firebase config
+            }
+        };
+
+        // --- Data Persistence Functions ---
+        const getDashboardDocRef = () => {
+            if (!db || !userId) {
+                console.error("Firestore DB or User ID not available for doc ref.");
+                return null;
+            }
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+            return doc(db, `artifacts/${appId}/users/${userId}/dashboard_data/user_dashboard`);
+        };
+
+        const saveDashboardData = () => {
+            if (!isAuthReady || !db || !userId || userId === 'anonymous') {
+                console.log("Firebase not ready, no authenticated user, or anonymous user. Saving to local storage instead.");
+                saveDashboardDataLocally();
+                return;
             }
 
-            if (retainerClientsSlider) retainerClientsSlider.addEventListener('input', updateFinancials);
-            if (retainerRateSlider) retainerRateSlider.addEventListener('input', updateFinancials);
-            if (projectRevenueSlider) projectRevenueSlider.addEventListener('input', updateFinancials);
+            const docRef = getDashboardDocRef();
+            if (!docRef) return;
 
-            createChart();
-            updateFinancials(); // Call initially to set values and chart
+            const data = collectDashboardData();
+            setDoc(docRef, data, { merge: true }) 
+                .then(() => {
+                    // console.log("Dashboard data saved successfully to Firestore!");
+                })
+                .catch((error) => {
+                    console.error("Error saving dashboard data to Firestore:", error);
+                    if (error.code === 'permission-denied' || error.code === 'unauthenticated') {
+                        console.error("Firebase Permission Error: Ensure your Firestore security rules allow read/write for authenticated users to 'artifacts/{appId}/users/{userId}/dashboard_data/user_dashboard'. Falling back to local storage.");
+                        saveDashboardDataLocally(); // Fallback on permission error
+                    }
+                });
+        };
 
-            // Time-Boxing Grid
-            const timeBoxGrid = document.getElementById('timeBoxGrid');
-            const timeSlots = ['8-9am', '9-10am', '10-11am', '11-12pm', '12-1pm', '1-2pm', '2-3pm', '3-4pm'];
-            for (let slot of timeSlots) {
-                for (let i = 0; i < 5; i++) { // 5 days (Mon-Fri)
-                    const block = document.createElement('div');
-                    block.classList.add('time-block', 'p-2', 'border', 'border-gray-200', 'rounded', 'cursor-pointer', 'hover:bg-amber-200', 'transition');
-                    block.textContent = slot;
-                    block.addEventListener('click', () => {
-                        block.classList.toggle('selected');
-                    });
-                    timeBoxGrid.appendChild(block);
+        const loadDashboardData = () => {
+            if (!isAuthReady || !db || !userId || userId === 'anonymous') {
+                console.log("Firebase not ready, no authenticated user, or anonymous user. Loading from local storage instead.");
+                loadDashboardDataLocally();
+                return;
+            }
+
+            const docRef = getDashboardDocRef();
+            if (!docRef) return;
+
+            onSnapshot(docRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    console.log("Dashboard data loaded from Firestore:", data);
+                    applyDashboardData(data);
+                } else {
+                    console.log("No dashboard data found in Firestore for user, checking local storage.");
+                    loadDashboardDataLocally(); // If no cloud data, try local
+                }
+            }, (error) => {
+                console.error("Error listening to dashboard data from Firestore:", error);
+                if (error.code === 'permission-denied' || error.code === 'unauthenticated') {
+                    console.error("Firebase Permission Error: Ensure your Firestore security rules allow read/write for authenticated users to 'artifacts/{appId}/users/{userId}/dashboard_data/user_dashboard'. Falling back to local storage.");
+                }
+                loadDashboardDataLocally(); // Fallback on any Firestore error
+            });
+        };
+
+        const collectDashboardData = () => {
+            const data = {};
+
+            // Class 3: Financials
+            data.financials = {
+                retainerClients: retainerClientsSlider ? parseInt(retainerClientsSlider.value) : 0,
+                retainerRate: retainerRateSlider ? parseInt(retainerRateSlider.value) : 0,
+                projectRevenue: projectRevenueSlider ? parseInt(projectRevenueSlider.value) : 0
+            };
+
+            // Class 3: Goals
+            data.goals = {
+                year1: goalsYear1 ? goalsYear1.value : '',
+                year1Details: goalsYear1Details ? goalsYear1Details.value : '',
+                year2: goalsYear2 ? goalsYear2.value : '',
+                year2Details: goalsYear2Details ? goalsYear2Details.value : '',
+                lifestylePriorities: lifestylePriorities ? lifestylePriorities.value : ''
+            };
+
+            // Class 3: Value Prop
+            data.valueProp = {
+                why: valueWhy ? valueWhy.value : '',
+                what: valueWhat ? valueWhat.value : '',
+                how: valueHow ? valueHow.value : ''
+            };
+            data.targetClient = targetClient ? targetClient.value : '';
+            data.referabilityStory = {}; 
+            if(referabilityStoryTextareas) {
+                referabilityStoryTextareas.forEach((textarea) => {
+                    data.referabilityStory[textarea.id] = textarea.value;
+                });
+            }
+            
+
+            // Class 1: Inner Nerd
+            data.innerNerd = document.querySelector('#roleSelector .role-button.selected')?.textContent || '';
+
+            // Class 1: Distinctions
+            data.distinctionDetails = {};
+            if(distinctionItems) {
+                distinctionItems.forEach(item => {
+                    const key = item.dataset.distinction;
+                    data.distinctionDetails[key] = !item.querySelector('.distinction-details').classList.contains('hidden');
+                });
+            }
+            
+
+            // Class 1: Reflect Why Fractional
+            data.reflectWhyFractional = reflectWhyFractionalTextarea ? reflectWhyFractionalTextarea.value : '';
+
+            // Class 2: Confidence Blockers
+            data.confidenceBlockers = {};
+            if(blockerItems) {
+                blockerItems.forEach(item => {
+                    const id = item.dataset.blocker;
+                    data.confidenceBlockers[id] = item.querySelector('input[type="checkbox"]').checked;
+                });
+            }
+            
+
+            // Class 2: Walking MBA
+            data.walkingMBA = walkingMBATextarea ? walkingMBATextarea.value : '';
+
+            // Class 2: Laws of Success
+            data.lawsOfSuccess = {};
+            if(lawToggleButtons) {
+                lawToggleButtons.forEach(button => {
+                    const key = button.dataset.law;
+                    data.lawsOfSuccess[key] = button.classList.contains('active');
+                });
+            }
+            
+
+            // Class 3: Services (Table)
+            data.services = services; 
+
+            // Class 4: Time-Boxing Grid
+            data.timeBoxingGrid = Array.from(document.querySelectorAll('#timeBoxGrid .time-block.selected')).map(block => {
+                return `${block.dataset.timeSlot}-${block.dataset.day}`;
+            });
+
+
+            // Class 4: Daily Ops Power Hour
+            data.dailyOps = {};
+            if(dailyOpsItems) {
+                dailyOpsItems.forEach(item => {
+                    const id = item.dataset.task;
+                    data.dailyOps[id] = {
+                        checked: item.querySelector('input[type="checkbox"]').checked,
+                        text: item.querySelector('textarea').value
+                    };
+                });
+            }
+            
+
+            // Class 4: Marketing Rhythm (Table)
+            data.marketingRhythm = marketingRhythm; 
+
+            // Class 5: Launch Checklist
+            data.launchChecklist = {};
+            if(launchChecklistItems) {
+                launchChecklistItems.forEach(item => {
+                    const id = item.querySelector('input[type="checkbox"]').id.replace('launch', ''); 
+                    data.launchChecklist[id] = {
+                        checked: item.querySelector('input[type="checkbox"]').checked,
+                        notes: item.querySelector('textarea').value
+                    };
+                });
+            }
+            
+
+            // Class 5: Client Onboarding Checklist
+            data.clientOnboardingChecklist = {};
+            if(onboardingChecklistItems) {
+                onboardingChecklistItems.forEach(item => {
+                    const id = item.querySelector('input[type="checkbox"]').id.replace('onboarding', ''); 
+                    data.clientOnboardingChecklist[id] = item.querySelector('input[type="checkbox"]').checked;
+                });
+            }
+            
+
+            // Class 5: Common Objection Handler
+            data.commonObjections = {
+                tooExpensive: objectionTooExpensive ? objectionTooExpensive.value : '',
+                fullTime: objectionFullTime ? objectionFullTime.value : '',
+                notReady: objectionNotReady ? objectionNotReady.value : '',
+                customObjection: objectionCustom ? objectionCustom.value : '',
+                customResponse: responseCustom ? responseCustom.value : ''
+            };
+
+            // Class 5: Case Study Builder
+            data.caseStudies = {
+                clientName: caseStudyClientName ? caseStudyClientName.value : '',
+                problem: caseStudyProblem ? caseStudyProblem.value : '',
+                solution: caseStudySolution ? caseStudySolution.value : '',
+                results: caseStudyResults ? caseStudyResults.value : '',
+                quote: caseStudyQuote ? caseStudyQuote.value : ''
+            };
+            
+            // Class 5: Networking Relationship Tracker (Table)
+            data.networkRelationships = relationships; 
+
+            // Class 5: Sales Pipeline Tracker (List)
+            data.salesPipeline = pipeline; 
+
+            // Class 5: You Are The Offer
+            data.youAreTheOffer = youAreTheOfferStatement ? youAreTheOfferStatement.value : '';
+
+            // Class 5: The Real Sales Path
+            data.realSalesPathValueDeliverers = realSalesPathValueDeliverers ? realSalesPathValueDeliverers.value : '';
+            data.realSalesPathReconnectPerson = realSalesPathReconnectPerson ? realSalesPathReconnectPerson.value : '';
+
+            // Class 5: Ignition
+            data.ignitionQuickWin = ignitionQuickWin ? ignitionQuickWin.value : '';
+            data.ignitionBoundary = ignitionBoundary ? ignitionBoundary.value : '';
+            data.ignitionCommunicatePartner = ignitionCommunicatePartner ? ignitionCommunicatePartner.value : '';
+
+            // Class 5: Support Team
+            data.hiveCoordinator = hiveCoordinator ? hiveCoordinator.value : '';
+            data.checkInCadence = checkInCadence ? checkInCadence.value : '';
+
+            return data;
+        };
+
+        const applyDashboardData = (data) => {
+            // Class 3: Financials
+            if (data.financials) {
+                if (retainerClientsSlider) retainerClientsSlider.value = data.financials.retainerClients || 0;
+                if (retainerRateSlider) retainerRateSlider.value = data.financials.retainerRate || 0;
+                if (projectRevenueSlider) projectRevenueSlider.value = data.financials.projectRevenue || 0;
+                updateFinancials();
+            }
+
+            // Class 3: Goals
+            if (data.goals) {
+                if (goalsYear1) goalsYear1.value = data.goals.year1 || '';
+                if (goalsYear1Details) goalsYear1Details.value = data.goals.year1Details || '';
+                if (goalsYear2) goalsYear2.value = data.goals.year2 || '';
+                if (goalsYear2Details) goalsYear2Details.value = data.goals.year2Details || '';
+                if (lifestylePriorities) lifestylePriorities.value = data.goals.lifestylePriorities || '';
+            }
+
+            // Class 3: Value Prop
+            if (data.valueProp) {
+                if (valueWhy) valueWhy.value = data.valueProp.why || '';
+                if (valueWhat) valueWhat.value = data.valueProp.what || '';
+                if (valueHow) valueHow.value = data.valueProp.how || '';
+            }
+            if (targetClient) targetClient.value = data.targetClient || '';
+            
+            // Referability Story
+            if (data.referabilityStory && referabilityStoryTextareas) {
+                for (const id in data.referabilityStory) {
+                    const textarea = document.getElementById(id);
+                    if (textarea) textarea.value = data.referabilityStory[id] || '';
                 }
             }
 
-            // Confidence Blockers
-            const blockerItems = document.querySelectorAll('.blocker-item');
-            blockerItems.forEach(item => {
-                item.addEventListener('click', function() {
-                    const checkbox = this.querySelector('input[type="checkbox"]');
-                    checkbox.checked = !checkbox.checked;
-                    this.classList.toggle('resolved', checkbox.checked);
-                });
-            });
-
-            // Inner Nerd/Role Selector
-            const roleButtons = document.querySelectorAll('#roleSelector .role-button');
-            roleButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    roleButtons.forEach(btn => btn.classList.remove('selected'));
-                    this.classList.add('selected');
-                });
-            });
-
-            // Problem-to-Value Service Grid
-            const serviceTableBody = document.getElementById('serviceTableBody');
-            const addServiceBtn = document.getElementById('addServiceBtn');
-            let services = [];
-
-            function renderServices() {
-                serviceTableBody.innerHTML = '';
-                services.forEach((svc, index) => {
-                    const row = serviceTableBody.insertRow();
-                    row.classList.add('bg-white', 'border-b', 'hover:bg-gray-50');
-                    row.innerHTML = `
-                        <td class="py-4 px-6">${svc.problem}</td>
-                        <td class="py-4 px-6">${svc.value}</td>
-                        <td class="py-4 px-6 text-right">
-                            <button data-index="${index}" class="delete-service-btn font-medium text-red-600 hover:underline">Delete</button>
-                        </td>
-                    `;
-                });
-                 document.querySelectorAll('.delete-service-btn').forEach(button => {
-                    button.addEventListener('click', function() {
-                        const index = parseInt(this.dataset.index);
-                        services.splice(index, 1);
-                        renderServices();
-                    });
-                });
-            }
-
-            if (addServiceBtn) { // Check if element exists before adding listener
-                addServiceBtn.addEventListener('click', () => {
-                    const problem = document.getElementById('serviceProblem').value;
-                    const value = document.getElementById('serviceValue').value;
-
-                    if (problem && value) {
-                        services.push({ problem, value });
-                        document.getElementById('serviceProblem').value = '';
-                        document.getElementById('serviceValue').value = '';
-                        renderServices();
+            // Class 1: Inner Nerd
+            if (data.innerNerd && roleButtons) {
+                roleButtons.forEach(button => {
+                    if (button.textContent === data.innerNerd) {
+                        button.classList.add('selected');
+                    } else {
+                        button.classList.remove('selected');
                     }
                 });
             }
-            renderServices();
 
-
-            // Networking Relationship Tracker
-            const networkTableBody = document.getElementById('networkTableBody');
-            const addNetworkBtn = document.getElementById('addNetworkBtn');
-            let relationships = [];
-
-            function renderNetwork() {
-                networkTableBody.innerHTML = '';
-                relationships.forEach((rel, index) => {
-                    const row = networkTableBody.insertRow();
-                    row.classList.add('bg-white', 'border-b', 'hover:bg-gray-50');
-                    row.innerHTML = `
-                        <td class="py-4 px-6 font-medium text-gray-900 whitespace-nowrap">${rel.name}</td>
-                        <td class="py-4 px-6">${rel.why}</td>
-                        <td class="py-4 px-6">${rel.support}</td>
-                        <td class="py-4 px-6">${rel.lastConnected}</td>
-                        <td class="py-4 px-6">${rel.nextAction}</td>
-                        <td class="py-4 px-6 text-right">
-                            <button data-index="${index}" class="delete-network-btn font-medium text-red-600 hover:underline">Delete</button>
-                        </td>
-                    `;
-                });
-                 document.querySelectorAll('.delete-network-btn').forEach(button => {
-                    button.addEventListener('click', function() {
-                        const index = parseInt(this.dataset.index);
-                        relationships.splice(index, 1);
-                        renderNetwork();
-                    });
-                });
-            }
-
-            if (addNetworkBtn) { // Check if element exists
-                addNetworkBtn.addEventListener('click', () => {
-                    const name = document.getElementById('networkName').value;
-                    const why = document.getElementById('networkWhy').value;
-                    const support = document.getElementById('networkSupport').value;
-                    const lastConnected = document.getElementById('networkLastConnected').value;
-                    const nextAction = document.getElementById('networkNextAction').value;
-
-                    if (name && why && support && lastConnected && nextAction) {
-                        relationships.push({ name, why, support, lastConnected, nextAction });
-                        document.getElementById('networkName').value = '';
-                        document.getElementById('networkWhy').value = '';
-                        document.getElementById('networkSupport').value = '';
-                        document.getElementById('networkLastConnected').value = '';
-                        document.getElementById('networkNextAction').value = '';
-                        renderNetwork();
+            // Class 1: Distinctions
+            if (data.distinctionDetails && distinctionItems) {
+                distinctionItems.forEach(item => {
+                    const key = item.dataset.distinction;
+                    const details = item.querySelector('.distinction-details');
+                    if (details && data.distinctionDetails[key]) {
+                        details.classList.remove('hidden');
+                    } else if (details) {
+                        details.classList.add('hidden');
                     }
                 });
             }
-            renderNetwork();
 
-            // Basic Sales Pipeline Tracker
-            const pipelineList = document.getElementById('pipelineList');
-            const addPipelineBtn = document.getElementById('addPipelineBtn');
-            let pipeline = [];
+            if (reflectWhyFractionalTextarea) {
+                reflectWhyFractionalTextarea.value = data.reflectWhyFractional || '';
+            }
 
-            function renderPipeline() {
-                pipelineList.innerHTML = '';
-                pipeline.forEach((item, index) => {
-                    const div = document.createElement('div');
-                    div.classList.add('flex', 'items-center', 'justify-between', 'bg-gray-50', 'p-3', 'rounded-lg', 'border', 'border-gray-200');
-                    div.innerHTML = `
-                        <div class="flex-1 text-left">
-                            <h4 class="font-semibold text-gray-900">${item.prospect}</h4>
-                            <p class="text-sm text-gray-600">Stage: <span class="font-medium text-emerald-700">${item.stage}</span></p>
-                            <p class="text-sm text-gray-600">Next: ${item.nextStep}</p>
-                        </div>
-                        <button data-index="${index}" class="delete-pipeline-btn bg-red-500 hover:bg-red-600 text-white p-2 rounded-lg text-xs">Delete</button>
-                    `;
-                    pipelineList.appendChild(div);
-                });
-                 document.querySelectorAll('.delete-pipeline-btn').forEach(button => {
-                    button.addEventListener('click', function() {
-                        const index = parseInt(this.dataset.index);
-                        pipeline.splice(index, 1);
-                        renderPipeline();
-                    });
+            // Class 2: Confidence Blockers
+            if (data.confidenceBlockers && blockerItems) {
+                blockerItems.forEach(item => {
+                    const id = item.dataset.blocker;
+                    const checkbox = item.querySelector('input[type="checkbox"]');
+                    if (data.confidenceBlockers[id] !== undefined) {
+                        checkbox.checked = data.confidenceBlockers[id];
+                        item.classList.toggle('resolved', checkbox.checked);
+                    }
                 });
             }
 
-            if (addPipelineBtn) { // Check if element exists
-                addPipelineBtn.addEventListener('click', () => {
-                    const prospect = document.getElementById('pipelineProspect').value;
-                    const stage = document.getElementById('pipelineStage').value;
-                    const nextStep = document.getElementById('pipelineNextStep').value;
+            // Class 2: Walking MBA
+            if (walkingMBATextarea) {
+                walkingMBATextarea.value = data.walkingMBA || '';
+            }
 
-                    if (prospect && nextStep) {
-                        pipeline.push({ prospect, stage, nextStep });
-                        document.getElementById('pipelineProspect').value = '';
-                        document.getElementById('pipelineStage').value = 'Intro';
-                        document.getElementById('pipelineNextStep').value = '';
-                        renderPipeline();
+            // Class 2: Laws of Success
+            if (data.lawsOfSuccess && lawToggleButtons) {
+                lawToggleButtons.forEach(button => {
+                    const key = button.dataset.law;
+                    const details = button.querySelector('.law-details');
+                    if (details && data.lawsOfSuccess[key]) {
+                        details.classList.remove('hidden');
+                        button.classList.add('active');
+                    } else if (details) {
+                        details.classList.add('hidden');
+                        button.classList.remove('active');
                     }
                 });
             }
-            renderPipeline();
 
-            // Daily Ops Power Hour
-            const dailyOpsItems = document.querySelectorAll('.daily-ops-item');
-            dailyOpsItems.forEach(item => {
-                item.addEventListener('click', function(event) {
-                    // Only toggle checkbox and class if the click wasn't directly on the textarea
-                    if (event.target.tagName !== 'TEXTAREA') {
-                        const checkbox = this.querySelector('input[type="checkbox"]');
-                        checkbox.checked = !checkbox.checked;
-                        this.classList.toggle('completed', checkbox.checked);
+            // Class 3: Services (Table)
+            if (data.services) {
+                services = data.services;
+                renderServices();
+            }
+
+            // Class 4: Time-Boxing Grid
+            if (data.timeBoxingGrid && timeBoxGrid) {
+                document.querySelectorAll('#timeBoxGrid .time-block').forEach(block => {
+                    block.classList.remove('selected'); // Clear all selections first
+                });
+                data.timeBoxingGrid.forEach(selectedBlockId => {
+                    const [timeSlot, day] = selectedBlockId.split('-');
+                    const targetBlock = Array.from(timeBoxGrid.children).find(block =>
+                        block.dataset.timeSlot === timeSlot && block.dataset.day === day
+                    );
+                    if (targetBlock) {
+                        targetBlock.classList.add('selected');
                     }
                 });
-            });
+            }
 
-            // Key Distinctions Toggles
-            const distinctionItems = document.querySelectorAll('.distinction-item');
-            distinctionItems.forEach(item => {
-                item.addEventListener('click', function() {
-                    const details = this.querySelector('.distinction-details');
-                    if (details) {
-                        details.classList.toggle('hidden');
+
+            // Class 4: Daily Ops Power Hour
+            if (data.dailyOps && dailyOpsItems) {
+                dailyOpsItems.forEach(item => {
+                    const id = item.dataset.task;
+                    const checkbox = item.querySelector('input[type="checkbox"]');
+                    const textarea = item.querySelector('textarea');
+                    if (data.dailyOps[id]) {
+                        checkbox.checked = data.dailyOps[id].checked;
+                        textarea.value = data.dailyOps[id].text || '';
+                        item.classList.toggle('completed', checkbox.checked);
                     }
                 });
-            });
+            }
 
-            // 5 Laws of Stratospheric Success Toggles
-            const lawToggleButtons = document.querySelectorAll('.law-toggle-button');
-            lawToggleButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const details = this.querySelector('.law-details');
-                    if (details) {
-                        details.classList.toggle('hidden');
-                        this.classList.toggle('active'); // Add/remove active class for styling
+            // Class 4: Marketing Rhythm (Table)
+            if (data.marketingRhythm) {
+                marketingRhythm = data.marketingRhythm;
+                renderMarketing();
+            }
+
+            // Class 5: Launch Checklist
+            if (data.launchChecklist && launchChecklistItems) {
+                launchChecklistItems.forEach(item => {
+                    const id = item.querySelector('input[type="checkbox"]').id.replace('launch', '');
+                    const checkbox = item.querySelector('input[type="checkbox"]');
+                    const textarea = item.querySelector('textarea');
+                    if (data.launchChecklist[id]) {
+                        checkbox.checked = data.launchChecklist[id].checked;
+                        textarea.value = data.launchChecklist[id].notes || '';
+                        item.classList.toggle('completed', checkbox.checked);
                     }
                 });
-            });
+            }
 
-            // Launch Checklist
-            const launchChecklistItems = document.querySelectorAll('.launch-checklist-item');
-            launchChecklistItems.forEach(item => {
-                item.addEventListener('click', function(event) {
-                    // Only toggle checkbox and class if the click wasn't directly on the textarea
-                    if (event.target.tagName !== 'TEXTAREA') {
-                        const checkbox = this.querySelector('input[type="checkbox"]');
-                        checkbox.checked = !checkbox.checked;
-                        this.classList.toggle('completed', checkbox.checked);
+            // Class 5: Client Onboarding Checklist
+            if (data.clientOnboardingChecklist && onboardingChecklistItems) {
+                onboardingChecklistItems.forEach(item => {
+                    const id = item.querySelector('input[type="checkbox"]').id.replace('onboarding', '');
+                    const checkbox = item.querySelector('input[type="checkbox"]');
+                    if (data.clientOnboardingChecklist[id] !== undefined) {
+                        checkbox.checked = data.clientOnboardingChecklist[id];
+                        item.classList.toggle('completed', checkbox.checked);
                     }
                 });
-            });
+            }
 
-            // Client Onboarding Checklist
-            const onboardingChecklistItems = document.querySelectorAll('.onboarding-checklist-item');
-            onboardingChecklistItems.forEach(item => {
-                item.addEventListener('click', function() {
-                    const checkbox = this.querySelector('input[type="checkbox"]');
-                    checkbox.checked = !checkbox.checked;
-                    this.classList.toggle('completed', checkbox.checked);
-                });
-            });
-        });
-    </script>
-</body>
-</html>
+            // Class 5: Common Objection Handler
+            if (data.commonObjections) {
+                if (objectionTooExpensive) objectionTooExpensive.value = data.commonObjections.tooExpensive || '';
+                if (objectionFullTime) objectionFullTime.value = data.commonObjections.fullTime || '';
+                if (objectionNotReady) objectionNotReady.value = data.commonObjections.notReady || '';
+                if (objectionCustom) objectionCustom.value = data.commonObjections.customObjection || '';
+                if (responseCustom) responseCustom.value = data.commonObjections.customResponse || '';
+            }
+
+            // Class 5: Case Study Builder
+            if (data.caseStudies) {
+                if (caseStudyClientName) caseStudyClientName.value = data.caseStudies.clientName || '';
+                if (caseStudyProblem) caseStudyProblem.value = data.caseStudies.problem || '';
+                if (caseStudySolution) caseStudySolution.value = data.caseStudies.solution || '';
+                if (caseStudyResults) caseStudyResults.value = data.caseStudies.results || '';
+                if (caseStudyQuote) caseStudyQuote.value = data.caseStudies.quote || '';
+            }
+
+            // Class 5: Networking Relationship Tracker (Table)
+            if (data.networkRelationships) {
+                relationships = data.networkRelationships;
+                renderNetwork();
+            }
+
+            // Class 5: Sales Pipeline Tracker (List)
+            if (data.salesPipeline) {
+                pipeline = data.salesPipeline;
+                renderPipeline();
+            }
+
+            // Class 5: You Are The Offer
+            if (youAreTheOfferStatement) youAreTheOfferStatement.value = data.youAreTheOffer || '';
+
+            // Class 5: The Real Sales Path
+            if (realSalesPathValueDeliverers) realSalesPathValueDeliverers.value = data.realSalesPathValueDeliverers || '';
+            if (realSalesPathReconnectPerson) realSalesPathReconnectPerson.value = data.realSalesPathReconnectPerson || '';
+
+            // Class 5: Ignition
+            if (ignitionQuickWin) ignitionQuickWin.value = data.ignitionQuickWin || '';
+            if (ignitionBoundary) ignitionBoundary.value = data.ignitionBoundary || '';
+            if (ignitionCommunicatePartner) ignitionCommunicatePartner.value = data.ignitionCommunicatePartner || '';
+
+            // Class 5: Support Team
+            if (hiveCoordinator) hiveCoordinator.value = data.hiveCoordinator || '';
+            if (checkInCadence) checkInCadence.value = data.checkInCadence || '';
+        };
+
+        // --- Local Storage Fallback (for development or if Firebase fails) ---
+        const saveDashboardDataLocally = () => {
+            const data = collectDashboardData();
+            localStorage.setItem('fractionalDashboardData', JSON.stringify(data));
+            console.log("Dashboard data saved to local storage.");
+        };
+
+        const loadDashboardDataLocally = () => {
+            const storedData = localStorage.getItem('fractionalDashboardData');
+            if (storedData) {
+                const data = JSON.parse(storedData);
+                console.log("Dashboard data loaded from local storage:", data);
+                applyDashboardData(data);
+            } else {
+                console.log("No local dashboard data found.");
+            }
+        };
+
+        // --- Event Listeners & Initializations ---
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Initialize all global DOM element references here after DOM is loaded
+            retainerClientsSlider = document.getElementById('retainerClients');
+            retainerRateSlider = document.getElementById('retainerRate');
+            projectRevenueSlider = document.getElementById('projectRevenue');
+            totalRevenueEl = document.getElementById('totalRevenue');
+            retainerClientsValueEl = document.getElementById('retainerClientsValue');
+            retainerRateValueEl = document.getElementById('retainerRateValue');
+            projectRevenueValueEl = document.getElementById('projectRevenueValue');
+            
+            goalsYear1 = document.getElementById('goalsYear1');
+            goalsYear1Details = document.getElementById('goalsYear1Details');
+            goalsYear2 = document.getElementById('goalsYear2');
+            goalsYear2Details = document.getElementById('goalsYear2Details');
+            lifestylePriorities = document.getElementById('lifestylePriorities');
+
+            valueWhy = document.getElementById('valueWhy');
+            valueWhat = document.getElementById('valueWhat');
+            valueHow = document.getElementById('valueHow');
+            targetClient = document.getElementById('targetClient');
+            referabilityStoryTextareas = document.querySelectorAll('#referabilityContent textarea');
+
+            roleButtons = document.querySelectorAll('#roleSelector .role-button');
+            distinctionItems = document.querySelectorAll('.distinction-item');
+            reflectWhyFractionalTextarea = document.getElementById('reflectWhyFractional');
+
+            blockerItems = document.querySelectorAll('.blocker-item');
+            walkingMBATextarea = document.getElementById('walkingMBA');
+            lawToggleButtons = document.querySelectorAll('.law-toggle-button');
+            
+            serviceTableBody = document.getElementById('serviceTableBody');
+            addServiceBtn = document.getElementById('addServiceBtn');
+            
+            timeBoxGrid = document.getElementById('timeBoxGrid');
+            dailyOpsItems = document.querySelectorAll('.daily-ops-item');
+
+            marketingTableBody = document.getElementById('marketingTableBody');
+            addMarketingBtn = document.getElementById('addMarketingBtn');
+
+            launchChecklistItems = document.querySelectorAll('.launch-checklist-item');
+            onboardingChecklistItems = document.querySelectorAll('.onboarding-checklist-item');
+
+            objectionTooExpensive = document.getElementById('objectionTooExpensive');
+            objectionFullTime = document.getElementById('objectionFullTime');
+            objectionNotReady = document.getElementById('objectionNotReady');
+            objectionCustom = document.getElementById('objectionCustom');
+            responseCustom = document.getElementById('responseCustom');
+
+            caseStudyClientName = document.getElementById('caseStudyClientName');
+            caseStudyProblem = document.getElementById('caseStudyProblem');
+            caseStudySolution = document.getElementById('caseStudySolution');
+            caseStudyResults = document.getElementById('caseStudyResults');
+            caseStudyQuote = document.getElementById('caseStudyQuote');
+
+            networkTableBody = document.getElementById('networkTableBody');
+            addNetworkBtn = document.getElementById('addNetworkBtn');
+            
+            pipelineList = document.getElementById('pipelineList');
+            addPipelineBtn = document.getElementById('addPipelineBtn');
+            
+            youAreTheOfferStatement = document.getElementById('youAreTheOfferStatement');
+            realSalesPathValueDeliverers = document.getElementById('realSalesPathValueDeliverers');
+            realSalesPathReconnectPerson = document.getElementById('realSalesPathReconnectPerson');
+            ignitionQuickWin = document.getElementById('ignitionQuickWin');
+            ignitionBoundary = document.getElementById('ignitionBoundary');
+            ignitionCommunicatePartner = document.getElementById('ignitionCommunicatePartner');
+            hiveCoordinator = document.getElementById('hiveCoordinator');
+            checkInCadence = document.getElementById('checkInCadence');
+
+
+            // Initialize Firebase and start loading data
+            await initFirebase(); 
+
+            // Debounce function for saving data on input
+            const debounceSave = (func, delay) => {
+                let timeout;
+                return function(...args
