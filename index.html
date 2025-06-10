@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fractional Career Dashboard & Toolkit</title>
+    <!-- Chosen Palette: Calm Harmony -->
+    <!-- Application Structure Plan: The SPA is now structured around the "5 Gateways" of the Fractional Masters Course, with primary navigation directly corresponding to each class (Class 1-5). This design reinforces the learning progression, allowing students to interactively apply concepts from each class in its dedicated section. The tool begins with a Hero, followed by individual sections for each Class. Each Class section contains interactive elements directly derived from its curriculum: Class 1 (Intelligence) includes defining inner nerd and understanding distinctions; Class 2 (Confidence) focuses on overcoming blockers and owning wisdom; Class 3 (Plan) covers financial modeling, value prop, and service definition, including new 'Lifestyle Priorities'; Class 4 (Systems) has time-boxing and daily ops, marketing, and follow-up; and Class 5 (Clients) is heavily enhanced to be the 'Launchpad', featuring 'You Are the Offer' builder, 'Real Sales Path' reflection, 'Ignition' prompts, 'Support Team' input, network/sales pipeline trackers, 'Launch Checklist', 'Client Onboarding Checklist', 'Common Objection Handler', and 'Case Study Builder'. This sequential, interactive structure was chosen to make the learning active, allow direct application of course material, and create a single, comprehensive "working dashboard" that culminates in client acquisition and business growth. -->
+    <!-- Visualization & Content Choices: The application uses a variety of interactive elements to make learning actionable: Financial Goal Modeler (Chart.js donut for income, sliders for input - Goal: Plan/Inform); Confidence Blockers Checklist (HTML checkboxes with dynamic styling - Goal: Reflect/Overcome); Inner Nerd/Role Selector (HTML buttons with selection state - Goal: Define Niche); Problem-to-Value Service Grid (HTML table with add/delete rows - Goal: Define Services); Referability Story Builder (HTML textareas - Goal: Articulate Value); Daily Ops Power Hour Checklist (HTML checkboxes with dynamic styling - Goal: Plan/Execute daily tasks, now with editable textareas); Key Distinctions Toggles (HTML buttons expanding text - Goal: Inform/Differentiate); Laws of Stratospheric Success Toggles (HTML buttons expanding text - Goal: Reflect/Apply). Networking Relationship Tracker and Sales Pipeline Tracker (HTML tables with add/delete rows - Goal: Manage Relationships/Sales). New 'Launch Checklist' (HTML checkboxes with dynamic styling, now with textareas for notes - Goal: Action/Launch); 'Client Onboarding Checklist' (HTML checkboxes with dynamic styling - Goal: Service/Manage); 'Common Objection Handler' (HTML textareas with prompt - Goal: Attract/Prepare); 'Case Study Builder' (HTML textareas with prompt - Goal: Attract/Sustain). 'You Are The Offer' (textarea - Goal: Articulate Value); 'Real Sales Path' (textarea - Goal: Reflect/Action); 'Ignition' Prompts (textareas - Goal: Reflect/Action); 'Support Team' (textarea - Goal: Plan/Track). These choices prioritize direct user engagement, data input, and dynamic feedback, transforming static course content into a practical, iterative planning tool. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F4F6; /* gray-100 */
+        }
+        /* Custom styles for a polished look */
+        .gateway-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .gateway-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .tab-button.active {
+            border-color: #10B981; /* emerald-500 */
+            color: #059669; /* emerald-600 */
+            background-color: #D1FAE5; /* emerald-100 */
+        }
+        .time-block.selected {
+            background-color: #F59E0B; /* amber-500 */
+            color: white;
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+            max-width: 400px;
+            margin: auto;
+        }
+        .funnel-step {
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+        }
+        .blocker-item.resolved label {
+            text-decoration: line-through;
+            color: #6B7280; /* gray-500 */
+        }
+        .role-button.selected {
+            background-color: #059669; /* emerald-600 */
+            color: white;
+            border-color: #059669;
+        }
+        .daily-ops-item.completed label {
+            text-decoration: line-through;
+            color: #6B7280; /* gray-500 */
+        }
+        .law-toggle-button.active {
+            background-color: #D1FAE5;
+            color: #059669;
+            border-color: #059669;
+        }
+        .launch-checklist-item.completed label,
+        .onboarding-checklist-item.completed label {
+            text-decoration: line-through;
+            color: #6B7280;
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-emerald-600 text-white flex items-center justify-center rounded-lg font-bold text-lg">V</div>
+                    <span class="text-xl font-bold text-gray-800">Fractional Dashboard</span>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#class1" class="text-gray-500 hover:text-emerald-600">Class 1: Intelligence</a>
+                    <a href="#class2" class="text-gray-500 hover:text-emerald-600">Class 2: Confidence</a>
+                    <a href="#class3" class="text-gray-500 hover:text-emerald-600">Class 3: Plan</a>
+                    <a href="#class4" class="text-gray-500 hover:text-emerald-600">Class 4: Systems</a>
+                    <a href="#class5" class="text-gray-500 hover:text-emerald-600">Class 5: Clients</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Hero Section -->
+        <section class="text-center mb-20">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Your Journey: From Grinder to Guide</h1>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600">This interactive toolkit translates the Voyageur University course into an actionable plan. Use these tools to build the foundation of your fractional business, moving from a corporate mindset to one of strategic, independent leadership.</p>
+        </section>
+
+        <!-- Class 1: Fractional Intelligence -->
+        <section id="class1" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg mb-20 border border-gray-200">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-2">Class 1: Raising Your Fractional Intelligence</h2>
+            <p class="text-center text-gray-600 mb-8">Understand what fractional work truly is, differentiate it from other roles, and pinpoint your core specialization to position yourself effectively in the market.</p>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-start">
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Meet Your Inner Nerd: Pick Your Discipline</h3>
+                    <p class="text-center text-gray-500 mb-6">Focus is power. Choose the core fractional role where your expertise and passion intersect. Generalists get overlooked; nerds get hired!</p>
+                    <div class="flex flex-wrap justify-center gap-3" id="roleSelector">
+                        <button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition">CMO</button>
+                        <button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition">COO</button>
+                        <button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition">CFO</button>
+                        <button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition">CTO</button>
+                        <button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition">CSO</button>
+                        <button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition">CHRO</button>
+                        <button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition">Product</button>
+                        <button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition">Legal</button>
+                        <button class="role-button px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-emerald-50 hover:border-emerald-500 transition">Data</button>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Key Distinctions of Fractional Work</h3>
+                    <p class="text-center text-gray-500 mb-6">Fractional is strategic, ongoing leadership. Click to understand how it differs from other work models.</p>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer distinction-item" data-distinction="fractional">
+                            <h4 class="font-semibold text-gray-900">Fractional</h4>
+                            <p class="text-sm text-gray-600">Continuous leadership role, part-time, retainer-style contract.</p>
+                            <div class="hidden text-sm text-gray-500 mt-2 distinction-details">
+                                You fill a permanent leadership seat, focusing on strategic guidance and sustained impact, often for multiple clients.
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer distinction-item" data-distinction="consulting">
+                            <h4 class="font-semibold text-gray-900">Consulting</h4>
+                            <p class="text-sm text-gray-600">Project-based work with a defined beginning, middle, and end.</p>
+                            <div class="hidden text-sm text-gray-500 mt-2 distinction-details">
+                                You work on specific projects (e.g., launching a product), after which your engagement concludes.
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer distinction-item" data-distinction="freelance">
+                            <h4 class="font-semibold text-gray-900">Freelance</h4>
+                            <p class="text-sm text-gray-600">Selling skills on a contract basis, often for specific deliverables.</p>
+                            <div class="hidden text-sm text-gray-500 mt-2 distinction-details">
+                                You provide a specific skill or output (e.g., graphic design, bookkeeping cleanup) without a continuous leadership role.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-2xl mx-auto mt-12">
+                <h3 class="text-2xl font-semibold text-center text-gray-800 mb-4">Reflect: Why Fractional?</h3>
+                <p class="text-center text-gray-500 mb-6">What excites you most about working for businesses that aren't part of the Fortune 2000? What values or experiences align with the needs of small-to-midsize businesses?</p>
+                <textarea rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Journal your thoughts here..."></textarea>
+            </div>
+        </section>
+
+        <!-- Class 2: Increasing Your Fractional Confidence -->
+        <section id="class2" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg mb-20 border border-gray-200">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-2">Class 2: Increasing Your Fractional Confidence</h2>
+            <p class="text-center text-gray-600 mb-8">Build the belief system that makes your fractional career real. Dismantle internal barriers and lead with confident action.</p>
+            
+            <div class="grid lg:grid-cols-2 gap-8 items-start">
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Overcome Confidence Blockers</h3>
+                    <p class="text-center text-gray-500 mb-6">Identify the fears and self-talk that hold you back. Check them off as you address them, building belief through action. These aren't character flaws; they're protective instincts that can keep you small.</p>
+                    <div class="space-y-4">
+                        <div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="fearOfSelling">
+                            <input type="checkbox" id="fearOfSelling" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="fearOfSelling" class="text-lg text-gray-700 flex-1">Fear of selling</label>
+                        </div>
+                        <div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="discomfortNetworking">
+                            <input type="checkbox" id="discomfortNetworking" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="discomfortNetworking" class="text-lg text-gray-700 flex-1">Discomfort with networking</label>
+                        </div>
+                        <div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="notEntrepreneur">
+                            <input type="checkbox" id="notEntrepreneur" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="notEntrepreneur" class="text-lg text-gray-700 flex-1">Not identifying as an entrepreneur</label>
+                        </div>
+                        <div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="financialInstability">
+                            <input type="checkbox" id="financialInstability" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="financialInstability" class="text-lg text-gray-700 flex-1">Fear of financial instability</label>
+                        </div>
+                        <div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="fearOfFailing">
+                            <input type="checkbox" id="fearOfFailing" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="fearOfFailing" class="text-lg text-gray-700 flex-1">Fear of failing in a new role</label>
+                        </div>
+                        <div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="hubris">
+                            <input type="checkbox" id="hubris" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="hubris" class="text-lg text-gray-700 flex-1">Hubris</label>
+                        </div>
+                        <div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="perfectionism">
+                            <input type="checkbox" id="perfectionism" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="perfectionism" class="text-lg text-gray-700 flex-1">Perfectionism</label>
+                        </div>
+                        <div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="cynicism">
+                            <input type="checkbox" id="cynicism" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="cynicism" class="text-lg text-gray-700 flex-1">Cynicism</label>
+                        </div>
+                        <div class="blocker-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer" data-blocker="burnedOut">
+                            <input type="checkbox" id="burnedOut" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="burnedOut" class="text-lg text-gray-700 flex-1">I am burned out</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Your "Walking MBA": Own Your Wisdom</h3>
+                    <p class="text-center text-gray-500 mb-6">Your career has already prepared you. Reflect on experiences that taught you leadership, adaptability, or emotional intelligence. This isn't just your resume; it's your hard-earned pattern recognition and strategic instincts. What unique insights do you bring to the table that others might not?</p>
+                    <textarea rows="6" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Example: Leading a complex cross-functional project during a crisis taught me calm under pressure and fostered extreme adaptability. This proves I can navigate uncertainty for clients."></textarea>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 mt-8 text-center">The 5 Laws of Stratospheric Success</h3>
+                    <p class="text-center text-gray-500 mb-6">Giving isn't soft; it's strategic. Click each law to understand how generosity builds visibility, trust, and confidence. Consider how you apply them.</p>
+                    <div class="space-y-3">
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer law-toggle-button" data-law="value">
+                            <h4 class="font-semibold text-gray-900">1. The Law of Value</h4>
+                            <div class="hidden text-sm text-gray-600 mt-2 law-details">
+                                Your true worth is determined by how much more you give in value than you take in payment. **Application:** Surprise and over-deliver for clients and connections.
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg border sanded-lg border-gray-200 cursor-pointer law-toggle-button" data-law="compensation">
+                            <h4 class="font-semibold text-gray-900">2. The Law of Compensation</h4>
+                            <div class="hidden text-sm text-gray-600 mt-2 law-details">
+                                Your income is tied to how many people you serve and how well you serve them. **Application:** Scale your impact; serve well and serve wide.
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer law-toggle-button" data-law="influence">
+                            <h4 class="font-semibold text-gray-900">3. The Law of Influence</h4>
+                            <div class="hidden text-sm text-gray-600 mt-2 law-details">
+                                Your influence grows as you put others' interests first. **Application:** Stop pitching; start serving. Make them the hero.
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer law-toggle-button" data-law="authenticity">
+                            <h4 class="font-semibold text-gray-900">4. The Law of Authenticity</h4>
+                            <div class="hidden text-sm text-gray-600 mt-2 law-details">
+                                The most valuable gift you have to offer is yourself. **Application:** Don't dial yourself down. Your unique tone and energy are your magic.
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer law-toggle-button" data-law="receptivity">
+                            <h4 class="font-semibold text-gray-900">5. The Law of Receptivity</h4>
+                            <div class="hidden text-sm text-gray-600 mt-2 law-details">
+                                The key to effective giving is staying open to receiving. **Application:** Let help in. Accept compliments and referrals. It's part of the flow.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Class 3: Author Your Fractional Business Plan -->
+        <section id="class3" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg mb-20 border border-gray-200">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-2">Class 3: Author Your Fractional Business Plan</h2>
+            <p class="text-center text-gray-600 mb-8">Build the full anatomy of your fractional business. This 7-part framework is your lean, working model for growth.</p>
+            
+            <div class="grid lg:grid-cols-2 gap-8 items-start">
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Your Goals: Year 1 & 2 Targets</h3>
+                    <p class="text-center text-gray-500 mb-6">Set clear, measurable goals for your business. This shapes your calendar, pipeline, and daily focus.</p>
+                    <div class="space-y-4 mb-8">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">Year 1 Goals:</label>
+                            <input type="text" placeholder="Revenue: $X, Client Load: Y, Time Committed: Z hrs/week" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 mb-2">
+                            <input type="text" placeholder="Network Goal, Marketing Goal, Lifestyle Priorities" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">Year 2 Goals:</label>
+                            <input type="text" placeholder="Revenue: $X, Client Load: Y, Time Committed: Z hrs/week" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 mb-2">
+                            <input type="text" placeholder="Network Goal, Marketing Goal, Lifestyle Priorities" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">My Lifestyle Priorities (Time, Rhythm, Purpose, Autonomy):</label>
+                            <p class="text-sm text-gray-500 mb-2">How will your business align with the life you want to live? Define your non-financial goals here.</p>
+                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Example: 20 hours/week, flexible schedule for family, work that fulfills my purpose, complete autonomy in client selection."></textarea>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Financial Goal Modeler</h3>
+                    <p class="text-center text-gray-500 mt-1 mb-6">Adjust the sliders to model your annual revenue. The course model suggests 2-3 retainer clients form your base.</p>
+                    <div class="mb-6">
+                        <label for="retainerClients" class="block text-sm font-medium text-gray-700">Number of Retainer Clients: <span id="retainerClientsValue" class="font-bold text-emerald-600">3</span></label>
+                        <input id="retainerClients" type="range" min="1" max="10" value="3" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    </div>
+                    <div class="mb-6">
+                        <label for="retainerRate" class="block text-sm font-medium text-gray-700">Monthly Rate per Client: <span id="retainerRateValue" class="font-bold text-emerald-600">$8,000</span></label>
+                        <input id="retainerRate" type="range" min="2000" max="15000" step="500" value="8000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    </div>
+                    <div class="mb-6">
+                        <label for="projectRevenue" class="block text-sm font-medium text-gray-700">Annual Project Revenue: <span id="projectRevenueValue" class="font-bold text-emerald-600">$12,000</span></label>
+                        <input id="projectRevenue" type="range" min="0" max="100000" step="1000" value="12000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    </div>
+                    <div class="text-center">
+                        <div class="chart-container">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                        <p class="mt-4 text-gray-600">Total Estimated Annual Revenue:</p>
+                        <p id="totalRevenue" class="text-4xl font-bold text-emerald-600">$300,000</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Define Your Value Proposition</h3>
+                    <p class="text-center text-gray-500 mb-8">Clarity attracts. Define your core beliefs, the problems you solve, and your unique expertise to attract the right clients. Remember: clients aren't buying your resume; they're buying your point of view and the transformation you bring.</p>
+
+                    <div class="space-y-6 mb-8">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">Your "Why" - What lights you up? (Your "I believe..." statement)</label>
+                            <p class="text-sm text-gray-500 mb-2">Why this path? Why now? This is the core belief that drives you and will attract like-minded clients. Example: "I believe business clarity changes everything. When systems align and support the business, everything just flows."</p>
+                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Start with: 'I believe...'"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">Your "What" - What pain do you solve? What transformation do you bring?</label>
+                            <p class="text-sm text-gray-500 mb-2">List 3-5 specific business pains you alleviate and the positive outcomes you deliver. Clients buy relief, not just tasks. Example: "I turn bottlenecks into breathing room."</p>
+                            <textarea rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="List specific pains and their corresponding transformations (e.g., Operations chaos -> brings rhythm and structure)."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">Your "How" - What personal principles guide the way you work and lead?</label>
+                            <p class="text-sm text-gray-500 mb-2">Think about your unique leadership style, core values, or guiding mantras that define your approach. Example: "Lead with empathy, simplify complexity, create sustainable rhythm."</p>
+                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder=""></textarea>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Your Services: Problem-to-Value Grid</h3>
+                    <p class="text-center text-gray-500 mb-6">Define your offers by the specific client problems you solve and the tangible value you deliver. People buy relief, not just roles. Add your core services below (e.g., 1-3 retainer offers, 2-3 project offers).</p>
+                    <div class="overflow-x-auto mb-6">
+                        <table class="w-full text-left text-sm text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="py-3 px-6">Problem You Solve</th>
+                                    <th scope="col" class="py-3 px-6">Value You Bring</th>
+                                    <th scope="col" class="py-3 px-6"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="serviceTableBody">
+                                <!-- Service items will be inserted here by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="text" id="serviceProblem" placeholder="Client Problem (e.g., Operations chaos)" class="flex-1 p-2 border border-gray-300 rounded-lg">
+                        <input type="text" id="serviceValue" placeholder="Value You Deliver (e.g., Brings rhythm and structure)" class="flex-1 p-2 border border-gray-300 rounded-lg">
+                        <button id="addServiceBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200">Add Service</button>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 mt-8 text-center">Identify Your Target Client</h3>
+                    <p class="text-center text-gray-500 mb-6">Fractional work isn't about chasing demographics; it's about spotting signals of pain. Identify the common struggles your ideal client faces. When they're ready for help, what do they say?</p>
+                    <textarea rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Example: 'Everything is stuck in my head.' 'I'm drowning in decisions.' 'We need strategic oversight without the full-time cost.'"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- Class 4: Building Your Fractional Business Systems -->
+        <section id="class4" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg mb-20 border border-gray-200">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-2">Class 4: Building Your Fractional Business Systems</h2>
+            <p class="text-center text-gray-600 mb-8">Success requires rhythm. Build repeatable systems for time management, marketing, sales, and daily operations that create consistency and provide structure you can rely on.</p>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-start">
+                <!-- Time-Boxing System -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Your Ideal Week: Time-Boxing</h3>
+                    <p class="text-center text-gray-500 mb-6">Protect your most valuable asset: your time. Click blocks to designate "Power Hours" for deep client work and "Renewal Blocks" to recharge. This is based on Ultradian Rhythms for peak performance.</p>
+                    <div id="timeBoxGrid" class="grid grid-cols-5 gap-1 text-xs text-center">
+                        <div class="font-bold p-2 bg-gray-100 rounded-tl-lg">Mon</div><div class="font-bold p-2 bg-gray-100">Tue</div><div class="font-bold p-2 bg-gray-100">Wed</div><div class="font-bold p-2 bg-gray-100">Thu</div><div class="font-bold p-2 bg-gray-100">Fri</div>
+                        <!-- Grid generated by JS -->
+                    </div>
+                     <div class="flex justify-center space-x-4 mt-4">
+                        <div class="flex items-center"><div class="w-4 h-4 bg-amber-500 rounded mr-2"></div><span>Selected Block</span></div>
+                    </div>
+                </div>
+                <!-- Daily Ops Power Hour -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Your Daily Ops Power Hour</h3>
+                    <p class="text-center text-gray-500 mb-6">Dedicate one focused hour each day to run your business, not just react to it. This builds consistency and momentum. It's the hour where you run the machine.</p>
+                    <div class="space-y-4">
+                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <input type="checkbox" id="dailyOpsVisibility" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <textarea id="dailyOpsVisibilityText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Visibility: Post, comment, or queue up a LinkedIn thought"></textarea>
+                        </div>
+                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <input type="checkbox" id="dailyOpsPipeline" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <textarea id="dailyOpsPipelineText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Pipeline: Check your follow-up wall, act where needed"></textarea>
+                        </div>
+                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <input type="checkbox" id="dailyOpsService" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <textarea id="dailyOpsServiceText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Service: Review client project/tasks, prep for power hour"></textarea>
+                        </div>
+                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <input type="checkbox" id="dailyOpsAdmin" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <textarea id="dailyOpsAdminText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Admin: Send invoices, check finances"></textarea>
+                        </div>
+                        <div class="daily-ops-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <input type="checkbox" id="dailyOpsReset" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <textarea id="dailyOpsResetText" rows="2" class="flex-1 p-0.5 border-none bg-transparent resize-none text-lg text-gray-700" placeholder="Reset: Plan tomorrow, review time blocks"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Marketing & Follow-Up Rhythm</h3>
+                    <p class="text-center text-gray-500 mb-6">Visibility and trust are built through consistent, valuable interactions. This isn't about ads; it's about relationships. Show up. Stay useful. Be trusted. Customize your rhythm below.</p>
+                    <div class="overflow-x-auto mb-6">
+                        <table class="w-full text-left text-sm text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="py-3 px-6">Channel</th>
+                                    <th scope="col" class="py-3 px-6">Frequency</th>
+                                    <th scope="col" class="py-3 px-6">Purpose</th>
+                                    <th scope="col" class="py-3 px-6"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="marketingTableBody">
+                                <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="py-4 px-6 font-medium text-gray-900 whitespace-nowrap">LinkedIn</td>
+                                    <td class="py-4 px-6">2x/week</td>
+                                    <td class="py-4 px-6">Visibility & Thought Leadership</td>
+                                    <td class="py-4 px-6 text-right"><button data-index="0" class="delete-marketing-btn font-medium text-red-600 hover:underline">Delete</button></td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="py-4 px-6 font-medium text-gray-900 whitespace-nowrap">1:1 Coffee/Zoom</td>
+                                    <td class="py-4 px-6">3x/week</td>
+                                    <td class="py-4 px-6">Relationships & Referrals</td>
+                                    <td class="py-4 px-6 text-right"><button data-index="1" class="delete-marketing-btn font-medium text-red-600 hover:underline">Delete</button></td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="py-4 px-6 font-medium text-gray-900 whitespace-nowrap">Email Newsletter</td>
+                                    <td class="py-4 px-6">1x/month</td>
+                                    <td class="py-4 px-6">Stay in Conversation</td>
+                                    <td class="py-4 px-6 text-right"><button data-index="2" class="delete-marketing-btn font-medium text-red-600 hover:underline">Delete</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="text" id="marketingChannel" placeholder="Channel (e.g., In-Person Events)" class="flex-1 p-2 border border-gray-300 rounded-lg">
+                        <input type="text" id="marketingFrequency" placeholder="Frequency (e.g., 1x/month)" class="flex-1 p-2 border border-gray-300 rounded-lg">
+                        <input type="text" id="marketingPurpose" placeholder="Purpose (e.g., Expand Network)" class="flex-1 p-2 border border-gray-300 rounded-lg">
+                        <button id="addMarketingBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200">Add Channel</button>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 mt-8 text-center">The Follow-Up Cadence</h3>
+                    <p class="text-center text-gray-500 mb-6">Follow-up is not a task; it's a trust-building rhythm. Stay meaningful, not just top-of-mind.</p>
+                     <ol class="relative border-l border-gray-200 ml-4">                  
+                        <li class="mb-6 ml-4">
+                            <div class="absolute w-3 h-3 bg-gray-200 rounded-full mt-1.5 -left-1.5 border border-white"></div>
+                            <h5 class="text-base font-semibold text-gray-900">Day 1: Connect</h5>
+                            <p class="text-sm text-gray-500">Initial meeting or introduction.</p>
+                        </li>
+                        <li class="mb-6 ml-4">
+                            <div class="absolute w-3 h-3 bg-gray-200 rounded-full mt-1.5 -left-1.5 border border-white"></div>
+                            <h5 class="text-base font-semibold text-gray-900">Within 24 Hours: Thank You</h5>
+                            <p class="text-sm text-gray-500">Acknowledge the moment and express gratitude.</p>
+                        </li>
+                         <li class="mb-6 ml-4">
+                            <div class="absolute w-3 h-3 bg-gray-200 rounded-full mt-1.5 -left-1.5 border border-white"></div>
+                            <h5 class="text-base font-semibold text-gray-900">1 Week Later: Share Value</h5>
+                            <p class="text-sm text-gray-500">Send a relevant article, idea, or connection.</p>
+                        </li>
+                         <li class="ml-4">
+                            <div class="absolute w-3 h-3 bg-gray-200 rounded-full mt-1.5 -left-1.5 border border-white"></div>
+                            <h5 class="text-base font-semibold text-gray-900">12x Per Year: Stay Meaningful</h5>
+                            <p class="text-sm text-gray-500">Monthly newsletter or personal check-in.</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Class 5: Get Your First, Second, and Third Client -->
+        <section id="class5" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg mb-20 border border-gray-200">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-2">Class 5: Your Launchpad to Clients</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-12">This is where all your preparation culminates. Activate your systems, leverage your network, and master your sales flow to secure your first, second, and third clients and truly launch your fractional business.</p>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                 <!-- "You Are the Offer" Builder -->
+                <div class="lg:col-span-2 bg-gray-50 p-8 rounded-2xl border border-gray-200">
+                    <h3 class="text-2xl font-bold text-center text-gray-900 mb-6">You Are The Offer: Craft Your Core Message</h3>
+                    <p class="text-center text-gray-600 mb-8">You don't need a pitch deck; you need a sentence of truth. Your clients hire you for the outcomes you provide and how you make them feel. Refine your concise value statement.</p>
+                    <label class="block text-lg font-semibold text-gray-800 mb-2" for="youAreTheOfferStatement">
+                        I help [type of client] solve [painful problem] so they can [critical result].
+                    </label>
+                    <textarea id="youAreTheOfferStatement" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Example: I help growth-stage tech founders solve operational chaos so they can scale their business without burning out."></textarea>
+                </div>
+
+                <!-- The Real Sales Path Reflection -->
+                <div class="lg:col-span-2 bg-gray-50 p-8 rounded-2xl border border-gray-200 mt-8">
+                    <h3 class="text-2xl font-bold text-center text-gray-900 mb-6">The Real Sales Path: Visibility, Generosity, Clarity</h3>
+                    <p class="text-center text-gray-600 mb-8">The client journey begins with your visibility, generosity, and clarity. It's about getting "tapped."</p>
+                    <div>
+                        <label class="block text-lg font-semibold text-gray-800 mb-2">Who already knows you deliver value (even if they've never paid you for it)?</label>
+                        <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="List names or types of people/organizations..."></textarea>
+                    </div>
+                    <div class="mt-6">
+                        <label class="block text-lg font-semibold text-gray-800 mb-2">Name someone you'll reconnect with this week (no pitch, just presence):</label>
+                        <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Person's Name">
+                    </div>
+                </div>
+
+                <!-- Ignition: Your Entrepreneurial Energy -->
+                <div class="lg:col-span-2 bg-gray-50 p-8 rounded-2xl border border-gray-200 mt-8">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Ignition: Your Entrepreneurial Energy</h3>
+                    <p class="text-center text-gray-600 mb-8">Being Fractional is a posture: you are the guide, the presence, the clarity-bringer. How will you embody this energy?</p>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">What's one quick win you can deliver in your first week with a client?</label>
+                            <textarea rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">What boundary will you protect to keep your energy strong?</label>
+                            <textarea rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">What's one way you'll communicate that says: "I'm not your vendor - I'm your partner."?</label>
+                            <textarea rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Your Support Team / Hive Coordinator -->
+                <div class="lg:col-span-2 bg-gray-50 p-8 rounded-2xl border border-gray-200 mt-8">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Your Support Team: We Rise Together</h3>
+                    <p class="text-center text-gray-600 mb-8">You are not a solo act. Nurture your support network. Don't disappear into doubt; keep showing up and checking in.</p>
+                    <div>
+                        <label class="block text-lg font-semibold text-gray-800 mb-2" for="hiveCoordinator">Who is your designated "Hive Coordinator" (accountability partner)?</label>
+                        <input type="text" id="hiveCoordinator" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Name of your Hive Coordinator">
+                    </div>
+                    <div class="mt-4">
+                        <label class="block text-lg font-semibold text-gray-800 mb-2" for="checkInCadence">What's your planned check-in cadence with your support network?</label>
+                        <select id="checkInCadence" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                            <option value="">Select Cadence</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="bi-weekly">Bi-weekly</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 10:100:1000 Model -->
+                <div>
+                     <h3 class="text-2xl font-semibold text-gray-800 mb-6">The 10:100:1000 Model</h3>
+                     <p class="text-gray-600 mb-4">This visual helps reinforce the strategic funnel for attracting clients, from broad awareness to converting "meaty conversations" into new clients.</p>
+                     <div class="space-y-4">
+                        <div class="bg-emerald-600 text-white p-4 rounded-lg">
+                            <h4 class="font-bold text-lg">1,000 in Your Orbit</h4>
+                            <p class="text-sm opacity-90">Content marketing (LinkedIn, etc.) builds broad awareness.</p>
+                        </div>
+                        <div class="bg-emerald-500 text-white p-4 rounded-lg">
+                            <h4 class="font-bold text-lg">100 1:1 Introductions</h4>
+                            <p class="text-sm opacity-90">Targeted networking leads to direct connections.</p>
+                        </div>
+                        <div class="bg-amber-500 text-white p-4 rounded-lg">
+                            <h4 class="font-bold text-lg">10 "Meaty" Conversations</h4>
+                            <p class="text-sm opacity-90">Where real business problems are discussed.</p>
+                        </div>
+                         <div class="bg-emerald-800 text-white p-4 rounded-lg">
+                            <h4 class="font-bold text-lg">→ 1 New Client</h4>
+                            <p class="text-sm opacity-90">The result of a systematic, relational approach.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                 <!-- 3-Step Proposal System -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">The 3-Step Proposal System</h3>
+                    <p class="text-gray-600 mb-4">This system ensures alignment and trust. Proposals confirm, they don't pitch.</p>
+                     <div class="text-left space-y-6">
+                        <div>
+                            <span class="flex items-center justify-center h-10 w-10 rounded-full bg-emerald-100 text-emerald-600 mb-3 font-bold text-lg">1</span>
+                            <h4 class="text-xl font-semibold text-gray-900">Listen: The Discovery Call</h4>
+                            <p class="text-gray-600">Lead with curiosity, not your offer. Your goal is to deeply understand their pain points, goals, and internal blockers.</p>
+                        </div>
+                         <div>
+                            <span class="flex items-center justify-center h-10 w-10 rounded-full bg-emerald-100 text-emerald-600 mb-3 font-bold text-lg">2</span>
+                            <h4 class="text-xl font-semibold text-gray-900">Echo: The Alignment Email</h4>
+                            <p class="text-gray-600">Within 24-48 hours, send a simple email echoing what you heard. This builds immense trust and confirms alignment before you write a single proposal line.</p>
+                        </div>
+                         <div>
+                            <span class="flex items-center justify-center h-10 w-10 rounded-full bg-emerald-100 text-emerald-600 mb-3 font-bold text-lg">3</span>
+                            <h4 class="text-xl font-semibold text-gray-900">Submit: The Confirmation</h4>
+                            <p class="text-gray-600">Deliver a clean, human-language proposal that confirms the value you'll provide. It's not a pitch; it's the natural next step.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Your Launch Checklist -->
+                <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mt-12">
+                    <h3 class="text-2xl font-bold text-center text-gray-900 mb-6">Your Launch Checklist: Ready to Get Clients?</h3>
+                    <p class="text-center text-gray-600 mb-8">Before you actively pursue clients, ensure these foundational elements are in place. This checklist synthesizes key actions from all classes to prepare you for a successful launch. Check items off and add notes as you go.</p>
+                    <div class="space-y-6">
+                        <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <label class="flex items-center text-lg text-gray-700 mb-2" for="launchGoalsSet">
+                                <input type="checkbox" id="launchGoalsSet" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                                My Year 1 & 2 Goals are clear and measurable (Class 3)
+                            </label>
+                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my goals: e.g., 'Financial targets set. Need to define network goals.'"></textarea>
+                        </div>
+                        <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <label class="flex items-center text-lg text-gray-700 mb-2" for="launchValueDefined">
+                                <input type="checkbox" id="launchValueDefined" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                                My Value Proposition (Why, What, How) is clearly articulated (Class 3)
+                            </label>
+                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my value prop: e.g., 'Refined my 'I believe' statement. Focus on Founder in the Weeds pain.'"></textarea>
+                        </div>
+                        <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <label class="flex items-center text-lg text-gray-700 mb-2" for="launchNicheSelected">
+                                <input type="checkbox" id="launchNicheSelected" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                                My "Inner Nerd" (core discipline) is selected and understood (Class 1)
+                            </label>
+                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my niche: e.g., 'Confirmed Fractional COO. Target growing tech startups.'"></textarea>
+                        </div>
+                        <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <label class="flex items-center text-lg text-gray-700 mb-2" for="launchReferabilityStory">
+                                <input type="checkbox" id="launchReferabilityStory" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                                My Referability Story is drafted and concise (Class 3)
+                            </label>
+                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on my referability story: e.g., 'Practiced it with my accountability partner. Feels natural.'"></textarea>
+                        </div>
+                        <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <label class="flex items-center text-lg text-gray-700 mb-2" for="launchConfidenceBlockers">
+                                <input type="checkbox" id="launchConfidenceBlockers" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                                I have identified and begun addressing my confidence blockers (Class 2)
+                            </label>
+                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on blockers: e.g., 'Working on 'fear of selling' by practicing discovery calls.'"></textarea>
+                        </div>
+                        <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <label class="flex items-center text-lg text-gray-700 mb-2" for="launchWalkingMBA">
+                                <input type="checkbox" id="launchWalkingMBA" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                                I own my "Walking MBA" and unique wisdom (Class 2)
+                            </label>
+                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on Walking MBA: e.g., 'Documented 3 key experiences that demonstrate strategic impact.'"></textarea>
+                        </div>
+                        <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <label class="flex items-center text-lg text-gray-700 mb-2" for="launchTimeBoxing">
+                                <input type="checkbox" id="launchTimeBoxing" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                                My Ideal Week / Time-Boxing strategy is planned (Class 4)
+                            </label>
+                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on time-boxing: e.g., 'Blocked out 2 power hours daily for client work and 1 for biz dev.'"></textarea>
+                        </div>
+                        <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <label class="flex items-center text-lg text-gray-700 mb-2" for="launchDailyOps">
+                                <input type="checkbox" id="launchDailyOps" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                                I have a plan for my Daily Ops Power Hour (Class 4)
+                            </label>
+                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on Daily Ops: e.g., 'Morning routine includes LinkedIn thought + pipeline check.'"></textarea>
+                        </div>
+                        <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <label class="flex items-center text-lg text-gray-700 mb-2" for="launchMarketingRhythm">
+                                <input type="checkbox" id="launchMarketingRhythm" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                                My Marketing Flywheel rhythm is established (Class 4)
+                            </label>
+                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on marketing: e.g., 'Planning 2 LinkedIn posts/week and 3 coffee chats.'"></textarea>
+                        </div>
+                        <div class="launch-checklist-item bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <label class="flex items-center text-lg text-gray-700 mb-2" for="launchFollowUpCadence">
+                                <input type="checkbox" id="launchFollowUpCadence" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                                My Follow-Up Cadence is understood (Class 4)
+                            </label>
+                            <textarea rows="2" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Notes on follow-up: e.g., 'Automated thank-you after meetings. Monthly value email for network.'"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Client Onboarding Checklist -->
+                <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mt-12">
+                    <h3 class="text-2xl font-bold text-center text-gray-900 mb-6">Client Onboarding Checklist: Setting Up for Success</h3>
+                    <p class="text-center text-gray-600 mb-8">A smooth onboarding process ensures a positive client experience from day one, fostering trust and long-term relationships. Check items off as you onboard each new client.</p>
+                    <div class="space-y-4">
+                        <div class="onboarding-checklist-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <input type="checkbox" id="onboardingContractSigned" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="onboardingContractSigned" class="text-lg text-gray-700 flex-1">Master Services Agreement (MSA) / Statement of Work (SOW) signed</label>
+                        </div>
+                        <div class="onboarding-checklist-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <input type="checkbox" id="onboardingKickoffScheduled" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="onboardingKickoffScheduled" class="text-lg text-gray-700 flex-1">Kick-off meeting scheduled with key stakeholders</label>
+                        </div>
+                        <div class="onboarding-checklist-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <input type="checkbox" id="onboardingAccessGranted" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="onboardingAccessGranted" class="text-lg text-gray-700 flex-1">Necessary system access (CRM, analytics, comms) granted</label>
+                        </div>
+                        <div class="onboarding-checklist-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <input type="checkbox" id="onboardingCommunicationCadence" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="onboardingCommunicationCadence" class="text-lg text-gray-700 flex-1">Clear communication cadence and preferred channels established</label>
+                        </div>
+                        <div class="onboarding-checklist-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <input type="checkbox" id="onboardingInitialGoals" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="onboardingInitialGoals" class="text-lg text-gray-700 flex-1">Initial 30/60/90-day goals and success metrics defined</label>
+                        </div>
+                        <div class="onboarding-checklist-item flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 cursor-pointer">
+                            <input type="checkbox" id="onboardingIntroTeam" class="mr-3 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500">
+                            <label for="onboardingIntroTeam" class="text-lg text-gray-700 flex-1">Introduced to relevant team members and key contacts</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Common Objection Handler -->
+                <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mt-12">
+                    <h3 class="text-2xl font-bold text-center text-gray-900 mb-6">Common Objection Handler: Prepare for Sales Conversations</h3>
+                    <p class="text-center text-gray-600 mb-8">Anticipate common concerns from prospects and prepare confident, value-driven responses. This builds trust and removes friction.</p>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">Objection: "You're too expensive."</label>
+                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="My Response: Focus on ROI, expertise on Day 1, and the cost savings vs. a full-time hire (revisit Class 1 financials)."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">Objection: "We just need someone full-time."</label>
+                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="My Response: Highlight the speed of expertise, agility, and flexibility of fractional vs. the long ramp-up and overhead of full-time (revisit Class 1 distinctions)."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">Objection: "We're not ready for this type of role yet."</label>
+                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="My Response: Reframe as a strategic partnership now to prevent future pain. Suggest a smaller project or assessment to prove value first (revisit Class 3 services)."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">Add Your Own Common Objection:</label>
+                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Objection: "></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">My Prepared Response:</label>
+                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" placeholder="Response: "></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Case Study / Testimonial Builder -->
+                <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mt-12">
+                    <h3 class="text-2xl font-bold text-center text-gray-900 mb-6">My Case Study / Testimonial Builder: Capture Your Impact</h3>
+                    <p class="text-center text-gray-600 mb-8">Systematically collect evidence of your value and client successes. This builds social proof and fuels your future marketing and sales efforts.</p>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">Client/Project Name:</label>
+                            <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">The Problem They Faced:</label>
+                            <p class="text-sm text-gray-500 mb-2">Describe the specific challenge the client was experiencing before you stepped in.</p>
+                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">My Solution & Actions Taken:</label>
+                            <p class="text-sm text-gray-500 mb-2">What specific strategies, processes, or leadership did you provide?</p>
+                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">Tangible Results & Impact:</label>
+                            <p class="text-sm text-gray-500 mb-2">Quantifiable outcomes (e.g., X% increase, saved $Y, reduced Z time). How did you make them *feel*?</p>
+                            <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-2">Key Quote / Testimonial (if available):</label>
+                            <p class="text-sm text-gray-500 mb-2">A powerful statement from the client about your impact.</p>
+                            <textarea rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Networking Relationship Tracker -->
+                <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mt-12">
+                    <h3 class="text-2xl font-bold text-center text-gray-900 mb-6">Nurture Your Network: Relationship Tracker</h3>
+                    <p class="text-center text-gray-600 mb-8">Your network is your net worth. Track your "hive" of key relationships and your next actions to stay connected and generate referrals.</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="py-3 px-6">Name</th>
+                                    <th scope="col" class="py-3 px-6">Why it matters</th>
+                                    <th scope="col" class="py-3 px-6">How I can support them</th>
+                                    <th scope="col" class="py-3 px-6">Last Connected</th>
+                                    <th scope="col" class="py-3 px-6">Next Action</th>
+                                    <th scope="col" class="py-3 px-6"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="networkTableBody">
+                                <!-- Network items will be inserted here by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-6 flex flex-col sm:flex-row gap-4">
+                        <input type="text" id="networkName" placeholder="Name" class="flex-1 p-2 border border-gray-300 rounded-lg">
+                        <input type="text" id="networkWhy" placeholder="Why it matters" class="flex-1 p-2 border border-gray-300 rounded-lg">
+                        <input type="text" id="networkSupport" placeholder="How I support them" class="flex-1 p-2 border border-gray-300 rounded-lg">
+                        <input type="date" id="networkLastConnected" class="flex-1 p-2 border border-gray-300 rounded-lg">
+                        <input type="text" id="networkNextAction" placeholder="Next Action" class="flex-1 p-2 border border-gray-300 rounded-lg">
+                        <button id="addNetworkBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200">Add Relationship</button>
+                    </div>
+                </div>
+
+                <!-- Basic Sales Pipeline Tracker -->
+                <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mt-12">
+                    <h3 class="text-2xl font-bold text-center text-gray-900 mb-6">Manage Your Sales Pipeline</h3>
+                    <p class="text-center text-gray-600 mb-8">Keep a short, focused list of active prospects and move them through your sales flow. Sales is a rhythm, not a mystery.</p>
+                    <div class="space-y-4" id="pipelineList">
+                        <!-- Pipeline items will be inserted here by JS -->
+                    </div>
+                    <div class="mt-6 flex flex-col sm:flex-row gap-4">
+                        <input type="text" id="pipelineProspect" placeholder="Prospect Name" class="flex-1 p-2 border border-gray-300 rounded-lg">
+                        <select id="pipelineStage" class="flex-1 p-2 border border-gray-300 rounded-lg">
+                            <option value="Intro">Intro</option>
+                            <option value="Conversation">Conversation</option>
+                            <option value="Proposal">Proposal</option>
+                            <option value="Close">Close</option>
+                        </select>
+                        <input type="text" id="pipelineNextStep" placeholder="Next Step" class="flex-1 p-2 border border-gray-300 rounded-lg">
+                        <button id="addPipelineBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200">Add Prospect</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Financial Modeler
+            const retainerClientsSlider = document.getElementById('retainerClients');
+            const retainerRateSlider = document.getElementById('retainerRate');
+            const projectRevenueSlider = document.getElementById('projectRevenue');
+            const totalRevenueEl = document.getElementById('totalRevenue');
+            
+            const retainerClientsValueEl = document.getElementById('retainerClientsValue');
+            const retainerRateValueEl = document.getElementById('retainerRateValue');
+            const projectRevenueValueEl = document.getElementById('projectRevenueValue');
+
+            let revenueChart;
+
+            function formatCurrency(value) {
+                return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(value);
+            }
+
+            function updateFinancials() {
+                const clients = parseInt(retainerClientsSlider.value);
+                const rate = parseInt(retainerRateSlider.value);
+                const projects = parseInt(projectRevenueSlider.value);
+
+                const retainerRevenue = clients * rate * 12;
+                const total = retainerRevenue + projects;
+
+                retainerClientsValueEl.textContent = clients;
+                retainerRateValueEl.textContent = formatCurrency(rate);
+                projectRevenueValueEl.textContent = formatCurrency(projects);
+                totalRevenueEl.textContent = formatCurrency(total);
+
+                // Update chart
+                if (revenueChart) { // Check if chart is initialized
+                    revenueChart.data.datasets[0].data = [retainerRevenue, projects];
+                    revenueChart.update();
+                }
+            }
+
+            function createChart() {
+                const ctx = document.getElementById('revenueChart').getContext('2d');
+                revenueChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Retainer Revenue', 'Project Revenue'],
+                        datasets: [{
+                            data: [288000, 12000], // Initial values
+                            backgroundColor: ['#059669', '#F59E0B'], // emerald-600, amber-500
+                            borderColor: ['#F3F4F6'],
+                            borderWidth: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '70%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    padding: 20,
+                                    boxWidth: 12,
+                                    font: {
+                                      size: 14
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return `${context.label}: ${formatCurrency(context.raw)}`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            if (retainerClientsSlider) retainerClientsSlider.addEventListener('input', updateFinancials);
+            if (retainerRateSlider) retainerRateSlider.addEventListener('input', updateFinancials);
+            if (projectRevenueSlider) projectRevenueSlider.addEventListener('input', updateFinancials);
+
+            createChart();
+            updateFinancials(); // Call initially to set values and chart
+
+            // Time-Boxing Grid
+            const timeBoxGrid = document.getElementById('timeBoxGrid');
+            const timeSlots = ['8-9am', '9-10am', '10-11am', '11-12pm', '12-1pm', '1-2pm', '2-3pm', '3-4pm'];
+            for (let slot of timeSlots) {
+                for (let i = 0; i < 5; i++) { // 5 days (Mon-Fri)
+                    const block = document.createElement('div');
+                    block.classList.add('time-block', 'p-2', 'border', 'border-gray-200', 'rounded', 'cursor-pointer', 'hover:bg-amber-200', 'transition');
+                    block.textContent = slot;
+                    block.addEventListener('click', () => {
+                        block.classList.toggle('selected');
+                    });
+                    timeBoxGrid.appendChild(block);
+                }
+            }
+
+            // Confidence Blockers
+            const blockerItems = document.querySelectorAll('.blocker-item');
+            blockerItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const checkbox = this.querySelector('input[type="checkbox"]');
+                    checkbox.checked = !checkbox.checked;
+                    this.classList.toggle('resolved', checkbox.checked);
+                });
+            });
+
+            // Inner Nerd/Role Selector
+            const roleButtons = document.querySelectorAll('#roleSelector .role-button');
+            roleButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    roleButtons.forEach(btn => btn.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+
+            // Problem-to-Value Service Grid
+            const serviceTableBody = document.getElementById('serviceTableBody');
+            const addServiceBtn = document.getElementById('addServiceBtn');
+            let services = [];
+
+            function renderServices() {
+                serviceTableBody.innerHTML = '';
+                services.forEach((svc, index) => {
+                    const row = serviceTableBody.insertRow();
+                    row.classList.add('bg-white', 'border-b', 'hover:bg-gray-50');
+                    row.innerHTML = `
+                        <td class="py-4 px-6">${svc.problem}</td>
+                        <td class="py-4 px-6">${svc.value}</td>
+                        <td class="py-4 px-6 text-right">
+                            <button data-index="${index}" class="delete-service-btn font-medium text-red-600 hover:underline">Delete</button>
+                        </td>
+                    `;
+                });
+                 document.querySelectorAll('.delete-service-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.dataset.index);
+                        services.splice(index, 1);
+                        renderServices();
+                    });
+                });
+            }
+
+            if (addServiceBtn) { // Check if element exists before adding listener
+                addServiceBtn.addEventListener('click', () => {
+                    const problem = document.getElementById('serviceProblem').value;
+                    const value = document.getElementById('serviceValue').value;
+
+                    if (problem && value) {
+                        services.push({ problem, value });
+                        document.getElementById('serviceProblem').value = '';
+                        document.getElementById('serviceValue').value = '';
+                        renderServices();
+                    }
+                });
+            }
+            renderServices();
+
+
+            // Networking Relationship Tracker
+            const networkTableBody = document.getElementById('networkTableBody');
+            const addNetworkBtn = document.getElementById('addNetworkBtn');
+            let relationships = [];
+
+            function renderNetwork() {
+                networkTableBody.innerHTML = '';
+                relationships.forEach((rel, index) => {
+                    const row = networkTableBody.insertRow();
+                    row.classList.add('bg-white', 'border-b', 'hover:bg-gray-50');
+                    row.innerHTML = `
+                        <td class="py-4 px-6 font-medium text-gray-900 whitespace-nowrap">${rel.name}</td>
+                        <td class="py-4 px-6">${rel.why}</td>
+                        <td class="py-4 px-6">${rel.support}</td>
+                        <td class="py-4 px-6">${rel.lastConnected}</td>
+                        <td class="py-4 px-6">${rel.nextAction}</td>
+                        <td class="py-4 px-6 text-right">
+                            <button data-index="${index}" class="delete-network-btn font-medium text-red-600 hover:underline">Delete</button>
+                        </td>
+                    `;
+                });
+                 document.querySelectorAll('.delete-network-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.dataset.index);
+                        relationships.splice(index, 1);
+                        renderNetwork();
+                    });
+                });
+            }
+
+            if (addNetworkBtn) { // Check if element exists
+                addNetworkBtn.addEventListener('click', () => {
+                    const name = document.getElementById('networkName').value;
+                    const why = document.getElementById('networkWhy').value;
+                    const support = document.getElementById('networkSupport').value;
+                    const lastConnected = document.getElementById('networkLastConnected').value;
+                    const nextAction = document.getElementById('networkNextAction').value;
+
+                    if (name && why && support && lastConnected && nextAction) {
+                        relationships.push({ name, why, support, lastConnected, nextAction });
+                        document.getElementById('networkName').value = '';
+                        document.getElementById('networkWhy').value = '';
+                        document.getElementById('networkSupport').value = '';
+                        document.getElementById('networkLastConnected').value = '';
+                        document.getElementById('networkNextAction').value = '';
+                        renderNetwork();
+                    }
+                });
+            }
+            renderNetwork();
+
+            // Basic Sales Pipeline Tracker
+            const pipelineList = document.getElementById('pipelineList');
+            const addPipelineBtn = document.getElementById('addPipelineBtn');
+            let pipeline = [];
+
+            function renderPipeline() {
+                pipelineList.innerHTML = '';
+                pipeline.forEach((item, index) => {
+                    const div = document.createElement('div');
+                    div.classList.add('flex', 'items-center', 'justify-between', 'bg-gray-50', 'p-3', 'rounded-lg', 'border', 'border-gray-200');
+                    div.innerHTML = `
+                        <div class="flex-1 text-left">
+                            <h4 class="font-semibold text-gray-900">${item.prospect}</h4>
+                            <p class="text-sm text-gray-600">Stage: <span class="font-medium text-emerald-700">${item.stage}</span></p>
+                            <p class="text-sm text-gray-600">Next: ${item.nextStep}</p>
+                        </div>
+                        <button data-index="${index}" class="delete-pipeline-btn bg-red-500 hover:bg-red-600 text-white p-2 rounded-lg text-xs">Delete</button>
+                    `;
+                    pipelineList.appendChild(div);
+                });
+                 document.querySelectorAll('.delete-pipeline-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.dataset.index);
+                        pipeline.splice(index, 1);
+                        renderPipeline();
+                    });
+                });
+            }
+
+            if (addPipelineBtn) { // Check if element exists
+                addPipelineBtn.addEventListener('click', () => {
+                    const prospect = document.getElementById('pipelineProspect').value;
+                    const stage = document.getElementById('pipelineStage').value;
+                    const nextStep = document.getElementById('pipelineNextStep').value;
+
+                    if (prospect && nextStep) {
+                        pipeline.push({ prospect, stage, nextStep });
+                        document.getElementById('pipelineProspect').value = '';
+                        document.getElementById('pipelineStage').value = 'Intro';
+                        document.getElementById('pipelineNextStep').value = '';
+                        renderPipeline();
+                    }
+                });
+            }
+            renderPipeline();
+
+            // Daily Ops Power Hour
+            const dailyOpsItems = document.querySelectorAll('.daily-ops-item');
+            dailyOpsItems.forEach(item => {
+                item.addEventListener('click', function(event) {
+                    // Only toggle checkbox and class if the click wasn't directly on the textarea
+                    if (event.target.tagName !== 'TEXTAREA') {
+                        const checkbox = this.querySelector('input[type="checkbox"]');
+                        checkbox.checked = !checkbox.checked;
+                        this.classList.toggle('completed', checkbox.checked);
+                    }
+                });
+            });
+
+            // Key Distinctions Toggles
+            const distinctionItems = document.querySelectorAll('.distinction-item');
+            distinctionItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const details = this.querySelector('.distinction-details');
+                    if (details) {
+                        details.classList.toggle('hidden');
+                    }
+                });
+            });
+
+            // 5 Laws of Stratospheric Success Toggles
+            const lawToggleButtons = document.querySelectorAll('.law-toggle-button');
+            lawToggleButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const details = this.querySelector('.law-details');
+                    if (details) {
+                        details.classList.toggle('hidden');
+                        this.classList.toggle('active'); // Add/remove active class for styling
+                    }
+                });
+            });
+
+            // Launch Checklist
+            const launchChecklistItems = document.querySelectorAll('.launch-checklist-item');
+            launchChecklistItems.forEach(item => {
+                item.addEventListener('click', function(event) {
+                    // Only toggle checkbox and class if the click wasn't directly on the textarea
+                    if (event.target.tagName !== 'TEXTAREA') {
+                        const checkbox = this.querySelector('input[type="checkbox"]');
+                        checkbox.checked = !checkbox.checked;
+                        this.classList.toggle('completed', checkbox.checked);
+                    }
+                });
+            });
+
+            // Client Onboarding Checklist
+            const onboardingChecklistItems = document.querySelectorAll('.onboarding-checklist-item');
+            onboardingChecklistItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const checkbox = this.querySelector('input[type="checkbox"]');
+                    checkbox.checked = !checkbox.checked;
+                    this.classList.toggle('completed', checkbox.checked);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
